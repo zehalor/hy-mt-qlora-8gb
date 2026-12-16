@@ -1,0 +1,24 @@
+{
+  "origin": "AI-assisted synthetic coursework corpus; not an independently human-rated benchmark",
+  "splitting": "Train-only templates; separately authored validation/test sentences; reverse pairs grouped",
+  "limitations": "Known terms recur across splits; measures new sentence use of these terms, not unseen-term generalization. Small test size. General set is a regression check only.",
+  "files": {
+    "train": {
+      "examples": 600,
+      "sha256": "84505b08cbbab03db7dbad6ae35901c49541baec9b2c7fcabb390498ec5f5c0f"
+    },
+    "validation": {
+      "examples": 32,
+      "sha256": "9fb83aa28de7fb15167885d93f85f690249a7622e8a8e5d5ea29ece547c2a9d1"
+    },
+    "test": {
+      "examples": 64,
+      "sha256": "5d25b8b67f0f18e6b9f5879f63573e63edfaa7c5eaa9d5e871a30f5b36755e5c"
+    },
+    "general": {
+      "examples": 24,
+      "sha256": "505440e8398527d9431871a6f19d7b4dcba196c3b2edf9823200d5ba0e4a7642"
+    }
+  },
+  "terms": 60
+}

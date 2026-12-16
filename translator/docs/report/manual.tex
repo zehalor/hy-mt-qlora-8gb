@@ -1,0 +1,48 @@
+\documentclass[UTF8,11pt,a4paper,oneside,openany,fontset=windows]{ctexrep}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,graphicx,xcolor,fancyhdr,enumitem,minted,fvextra,xurl}
+\definecolor{pine}{HTML}{125B55}
+\usepackage[unicode,colorlinks,linkcolor=pine,urlcolor=pine,citecolor=pine,bookmarksnumbered,pdftitle={机器翻译：技术报告与复现实验手册}]{hyperref}
+\ctexset{chapter={format=\raggedright\LARGE\bfseries\color{pine},beforeskip=6pt,afterskip=16pt},section={format=\large\bfseries\color{pine}},subsection={format=\normalsize\bfseries}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{机器翻译}\fancyhead[R]{技术报告与复现实验手册}\fancyfoot[C]{\thepage}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\emergencystretch}{1.5em}\setlength{\parskip}{2.5pt}\setlength{\parindent}{2em}\linespread{1.15}
+\setlist{nosep,topsep=4pt,leftmargin=2em}
+\setcounter{tocdepth}{1}\setcounter{secnumdepth}{2}
+\setminted{fontsize=\footnotesize,breaklines,breakanywhere,tabsize=4}
+\DefineVerbatimEnvironment{cmd}{Verbatim}{fontsize=\footnotesize,breaklines=true,breakanywhere=true}
+\newcommand{\file}[1]{\nolinkurl{#1}}
+\newcommand{\fig}[3]{\begin{center}\includegraphics[width=#1\linewidth]{#2}\\[3pt]{\small #3}\end{center}}
+\newenvironment{dataTable}[1]{\par\smallskip\noindent\tabularx{\linewidth}{#1}\toprule}{\bottomrule\endtabularx\par\smallskip}
+\input{../.manual-build/bundle-meta.tex}
+\begin{document}
+\begin{titlepage}
+\raggedright\vspace*{21mm}
+{\Large 认知科学与类脑计算\par}
+\vspace{13mm}{\fontsize{44}{55}\selectfont\bfseries\color{pine}机器翻译\par}
+\vspace{4mm}{\LARGE 技术报告与复现实验手册\par}
+\vspace{14mm}{\large 从真实双语句对，到 8 GB 显卡上的 QLoRA 微调和本地部署\par}
+\vfill
+{\large \underline{\hspace{5em}}\quad \underline{\hspace{5em}}\quad \underline{\hspace{8em}}\par}
+\vspace{4mm}2026 年 12 月 3 日
+\end{titlepage}
+\pagenumbering{roman}
+\chapter*{如何用这份报告}\addcontentsline{toc}{chapter}{如何用这份报告}
+第一次读机器翻译，可以从第 \ref{ch:system} 至 \ref{ch:optim} 章顺读。文中反复使用同一个真实句对，先把它写成人能读懂的翻译题，再把它表示成张量，最后说明十个监督位置如何共同影响一次梯度计算。想先在自己的电脑看到译文，可以直接从第 \ref{ch:install} 章提取附件，完成第一个本地请求，再回到原理。
+\begin{dataTable}{p{.30\linewidth}X}
+目的 & 阅读与动手入口\\\midrule
+只拿到 PDF，启动系统 & 第 \ref{ch:install} 章。附件包含网页、服务、训练与评估源码，两套已训练适配器，以及用于核对的历史记录。\\
+重新训练两套适配器 & 第 \ref{ch:dataset}、\ref{ch:optim}、\ref{ch:rebuild} 章。使用独立工作目录，先核对数据，再压力试跑、训练、选点与转换。\\
+回答教师模型、损失、显存问题 & 第 \ref{ch:hy}、\ref{ch:tokens}、\ref{ch:lora}、\ref{ch:optim} 章。教师蒸馏属于腾讯底座训练，参考译文监督属于本项目。\\
+理解网页的实际行为 & 第 \ref{ch:service} 章。用接口得到一段段译文，对照前端的解码、进度、历史和错误处理。\\
+核对实验数字或换一项配置 & 第 \ref{ch:score}、\ref{ch:results}、\ref{ch:debug} 章与附录。先确定对照、单位和数据划分。\\
+\end{dataTable}
+\textbf{附件叫 \file{machine-translation-source.zip}。}可以从 PDF 阅读器的附件面板保存，也可执行第 \ref{ch:install} 章的提取命令。解压后以含有 \file{app.py} 的目录为工作目录。首次准备基础模型、推理引擎、原始公开语料和 Python 软件包需要联网，已有同版本文件可以复用。附件内 \file{reference/} 存放基准记录，训练程序写入另一个目录，便于区分重新生成的结果。
+\tableofcontents\clearpage\pagenumbering{arabic}
+\input{foundations.tex}
+\input{learning.tex}
+\input{reproduction.tex}
+\input{application.tex}
+\input{evaluation.tex}
+\input{appendices.tex}
+\end{document}

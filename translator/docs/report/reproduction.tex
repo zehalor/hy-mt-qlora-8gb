@@ -1,0 +1,123 @@
+\chapter{从一份 PDF 启动本地系统}\label{ch:install}
+\section{材料、环境与提取办法}
+本章以 Windows x64、PowerShell、Python 3.13 为目标。历史机器使用 i7-14700HX、32 GB RAM、RTX 4070 Laptop，报告容量 8,188 MiB。推理使用 llama.cpp b12110 的 Windows CUDA 12.4 二进制包，训练则使用 PyTorch 的 cu128 轮子。二进制引擎带自己的 CUDA 运行库；训练环境从另一个入口加载 GPU 运行时。NVIDIA 驱动要支持相应运行时。显存可用量受桌面和其他进程影响。准备磁盘还要计入 4.08 GB 训练权重、1.91 GB Q8、归档与解压并存、Python 环境、检查点和日志。
+
+\textbf{交付附件。}本 PDF 内含 \bundlecount{} 个 ZIP 条目，包括完整业务代码、训练与评估代码、两种格式的两套适配器和参考统计。文件名为 \file{machine-translation-source.zip}。可用 Acrobat 的附件面板保存，或把 PDF 放入一个空目录，在 PowerShell 执行：
+\begin{cmd}
+pdfdetach -list "机器翻译-技术报告与复现实验手册.pdf"
+pdfdetach -savefile machine-translation-source.zip -o machine-translation-source.zip "机器翻译-技术报告与复现实验手册.pdf"
+Get-FileHash .\machine-translation-source.zip -Algorithm SHA256
+Expand-Archive .\machine-translation-source.zip -DestinationPath .\machine-translation
+Set-Location .\machine-translation
+\end{cmd}
+PDF 附件 ZIP 的 SHA-256 为\par\noindent\bundlehash\par
+浏览器预览有时没有附件按钮。若本机没有 Poppler 的 \file{pdfdetach}，也可用下面的 Python 命令提取。返回的 ZIP 内容相同。后续各条命令均在解压后包含 \file{app.py} 的目录运行。
+\begin{cmd}
+py -3.13 -m pip install PyMuPDF
+py -3.13 -c "import pymupdf as m,sys,pathlib; d=m.open(sys.argv[1]); n='machine-translation-source.zip'; pathlib.Path(n).write_bytes(d.embfile_get(n))" "机器翻译-技术报告与复现实验手册.pdf"
+\end{cmd}
+\begin{dataTable}{p{.37\linewidth}X}
+解压后的位置 & 作用\\\midrule
+\file{app.py}, \file{translator.py}, \file{index.html} & 可直接启动的本地服务、翻译管线和浏览器界面。\\
+\file{reproduce.py}, \file{sources.json} & 下载及核验底座和引擎，准备转换源码，审计重建数据。\\
+\file{models/mt-*-lora.gguf} & 课程和新闻两份部署增量。每份历史文件 6,833,792 字节。\\
+\file{models/mt-*-peft/} & 可重新转换的 PEFT 增量、配置和模型卡。每份权重文件 13,665,272 字节。\\
+\file{training/} & 原始数据下载、两条训练路径、转换后的评估与作图。固定评估协议随包交付。\\
+\file{reference/} & 来源清单、配置、存档指标、历史曲线和每文件 SHA-256。它们是对照证据。\\
+\end{dataTable}
+\section{只启动推理的最短路径}
+\begin{cmd}
+python --version
+nvidia-smi
+python reproduce.py inference
+python -m unittest -v test_pipeline.py
+python -X utf8 app.py
+\end{cmd}
+准备脚本下载官方 Q8\_0、llama.cpp 主运行包与 cudart 压缩包，逐个核对 SHA-256，将两个运行包解到同一 \file{runtime/llama/}。两份适配器已经随附件放在正确位置。这条路径的服务代码只用 Python 标准库。下载已有且摘要正确时会复用。若本机使用 7897 的 HTTP 代理，可执行 \file{python reproduce.py inference --proxy http://127.0.0.1:7897}；端口按所在机器的实际配置填写。\href{https://github.com/ggml-org/llama.cpp/releases/tag/b12110}{推理引擎发布页}。
+
+保持服务终端打开，在浏览器访问 \url{http://127.0.0.1:7860/}。状态先显示加载，后显示就绪。打开另一个 PowerShell 终端，可直接执行下面的查询。就绪时响应中有 \file{ready=true}、两项可用适配器标志和 12 个语言代码。在启动服务的窗口按 Ctrl+C 使父服务关闭，随后终止其拥有的推理子进程。
+\begin{cmd}
+Invoke-RestMethod http://127.0.0.1:7860/api/status
+Invoke-RestMethod http://127.0.0.1:7861/health
+\end{cmd}
+\section{第一次翻译和模式切换}
+选择英语到简体中文，输入 \emph{The term safari in popular use refers to overland travel to view the stunning African wildlife, particularly on savanna.}。先用通用模式翻译，再换成公开语料模式重新提交。查看 \emph{overland} 所表达的交通方式是否保留。用原文、同一模式再次请求可检查模式往返切换。控件与网络就绪是一层验收，两个模式在某个例子上的差异是另一层验收。一个例句足以演示流程，整体质量仍要看盲于测试选点的固定测试集。
+\fig{.92}{../../results/machine-translation-ui.png}{改名后用本机服务实译同一 FLORES 样例的浏览器画面。截图中的耗时只对应该请求。}
+\section{三份大依赖从哪里来}
+训练底座取 \href{https://huggingface.co/tencent/Hy-MT2-1.8B/tree/9a341cd1b679d3efd23b46e847b01745a71ed792}{腾讯固定 revision 的 Hugging Face 仓库}，目录中的 \file{config.json}、\file{chat_template.jinja}、\file{tokenizer.json}、特殊词元配置和 \file{model.safetensors} 都参与本地工作。部署底座来自 \href{https://huggingface.co/tencent/Hy-MT2-1.8B-GGUF}{腾讯 GGUF 仓库}。下载 URL 随 \file{main} 分支变化的风险由固定文件摘要控制。转换器源代码固定到 llama.cpp 的提交 \file{cd959bae99ff4bed22bef2604f45241c09bbb8c8}。内置下载脚本处理 URL、压缩包、目标路径和关键文件校验；每个来源均有可查的清单。
+
+若从已准备机器离线迁移，拷贝 \file{models/} 与 \file{runtime/llama/} 即可直接运行服务。要离线重新训练，还要准备训练 HF 权重、转换器源码、原始语料及可用的 Python CUDA 环境。虚拟环境带机器路径，跨机可用提前下载的 wheel 在新 venv 重装。不要用自动更新的“最新版”覆盖负责解析同一模板和 GGUF 的组件。
+
+\chapter{从零重建本地微调实验}\label{ch:rebuild}
+\section{准备训练环境并验证 GPU}
+为复训单独解压一份附件。先完成 \file{reproduce.py inference} 得到 Q8 和运行时，随后关闭网页服务释放显存。下面将训练命令的解释器存入 \file{$py}。这样无需激活脚本，也不会误将库装到系统 Python。
+\begin{cmd}
+py -3.13 -m venv .venv-train
+$py = (Resolve-Path .venv-train\Scripts\python.exe).Path
+& $py -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cu128
+& $py -m pip install -r training/environment-lock.txt
+python reproduce.py training
+& $py -c "import torch,transformers,peft,bitsandbytes as b; print(torch.__version__,torch.version.cuda,transformers.__version__,peft.__version__,b.__version__); print(torch.cuda.is_available(),torch.cuda.get_device_name(0),torch.cuda.is_bf16_supported())"
+\end{cmd}
+本项目记录的组合为 Python 3.13、PyTorch 2.10.0+cu128、Transformers 5.6.0、PEFT 0.19.1、bitsandbytes 0.49.2、Accelerate 1.13.0、SacreBLEU 2.6.0。先装 CUDA 轮子，再装带 \file{+cu128} 的锁文件，预期输出可用 GPU 和 BF16 支持。训练环境锁定到本次 Windows 运行。依赖源与轮子可用性会随时间变化，必要时复用同版本离线 wheel。转换器会优先加载源码目录内的 \file{gguf-py}。该提交的上游“所有模型转换”依赖面更广，实际 Hy-MT2 LoRA 路径在本项目已记录环境运行。
+\section{重建原始数据并核对抽样}
+\begin{cmd}
+& $py training/build_data.py
+& $py training/download_public_data.py
+& $py training/prepare_public_data.py
+& $py reproduce.py audit
+\end{cmd}
+下载器默认使用当前网络环境，需要代理时可通过 \file{--proxy} 指定地址。已有两个原始压缩包时，将它们放入 \file{training/data_public/raw/}，下载器会先核对哈希。平行语料经过清洗和双向展开写回 \file{train.jsonl} 等四个文件，审计通过时按顺序输出 20,000、400、500、500 个样本。完整数据需按原始许可和研究使用约定获取。News Commentary 原作者权利与其包装声明、FLORES 署名及许可说明见 \file{reference/public_data_manifest.json} 的 sources 字段。
+
+用以下命令核对一项关键文件。项目在 Windows 生成 JSONL，其原始字节摘要包含换行编码。跨平台审计先比较结构和文本，再单独识别换行造成的字节差异。
+\begin{cmd}
+Get-FileHash training/data_public/train.jsonl
+\end{cmd}
+本次训练 JSONL 的 SHA-256 为 \file{aa5944945f8b4119e37fef23d5efaba3baca12757532509ba580dae5e00df7ce}。所有数据比较时都以显式 ID、输入文本及方向为依据。
+\section{复训课程术语适配器}
+\begin{cmd}
+& $py training/train.py --smoke --max-length 256 --steps 4 --accumulation 4 --output training/runs/smoke256
+& $py training/train.py --smoke --max-length 512 --steps 2 --accumulation 4 --output training/runs/smoke512
+& $py training/train.py --max-length 256 --steps 120 --accumulation 8 --lr 0.0001 --output training/runs/domain
+& $py training/evaluate_model.py --adapter training/runs/domain/best_adapter
+\end{cmd}
+\file{--smoke} 选择短试验并强制固定填充，正式运行从底座重新建立增量。完成后检查 \file{training/runs/domain/best_step.json} 和 \file{summary.json}。\file{evaluate_model.py} 对同一批合成留出样本分别以 NF4 基础和带适配器模式生成，结果写到 \file{training/results/evaluation/}。这一步用 GPU，请与推理服务器错开。
+\section{复训公开新闻适配器}
+\begin{cmd}
+& $py training/train_public.py --smoke --micro-batch 4 --accumulation 1 --steps 4 --max-length 384 --output training/runs/public_smoke_b4_384
+& $py training/train_public.py --micro-batch 4 --accumulation 4 --steps 1250 --max-length 384 --lr 0.00002 --eval-every 250 --output training/runs/public_v1
+\end{cmd}
+先打开试跑的 \file{summary.json}。应看到成功、4 次更新、16 次样本计算、不同的参数摘要和全部参数位于 GPU。确认峰值有余量后再执行第二行。正式目录里会出现 \file{config.json}、\file{history.json}、最近检查点、最佳与最终适配器及显存采样。历史测量用时约 55.6 分钟，具体速度依机器及负载变化。若从已完成的第 250、500 等步恢复，在同一个目录、相同训练数据与配置下重新运行第二行并加 \file{--resume}。第一次到达可恢复检查点之前中断，则需从起点重来。改变种子、批量或数据后请新开试验目录。
+\section{转换为实际可推理格式}
+转换器读取基础模型配置以识别架构和张量名称，再将适配器的 q/k/v/o 分支映射成 llama.cpp 使用的各层张量。下列命令对两份最佳权重各执行一次。建议在专用复训目录工作，这两条命令将写入该目录的同名适配器。
+\begin{cmd}
+$cvt = "runtime/llama-source/convert_lora_to_gguf.py"
+$base = "models/Hy-MT2-1.8B-HF"
+& $py $cvt --base $base --outfile models/mt-domain-lora.gguf --outtype f16 training/runs/domain/best_adapter
+& $py $cvt --base $base --outfile models/mt-public-lora.gguf --outtype f16 training/runs/public_v1/best_adapter
+\end{cmd}
+PEFT 的可训练增量以较高精度保存，导出的 F16 GGUF 有 256 个增量张量（32 层、4 处投影、每处 A 和 B）。其余模型主体由独立 Q8\_0 提供。合并进完整权重会丧失本项目按请求切换两个增量的方式。交付文件可按原 SHA 验证。重新转换若模型卡或本地来源路径变化，GGUF 描述字段也可能变化；附录给出逐张量核对方法。
+\section{三模型质量评估、作图与打包}
+\begin{cmd}
+& $py training/evaluate_public.py
+& $py training/plot_public_results.py
+& $py training/finalize_public_model.py
+\end{cmd}
+三模型评估会自行启动 7861 的引擎，网页服务此时应处于关闭状态。每个已完成的 \file{(mode,id)} 写入预测 JSONL，中断后按该键跳过已完成项。已有 \file{models.json} 时程序会比对模型和测试集哈希。对新权重，使用新的 \file{--output} 或在干净复训目录重做。绘图和归档脚本默认读取上述标准路径。训练曲线依赖 \file{history.json}，显存图依赖 NVML CSV，展示样例依赖预先固定协议，缺一个文件都无法忠实还原报告结果。
+
+若还要完整生成早期 600 条实验的独立 Q8 报表与 PEFT 模型卡，训练和独立评估结束后，第一终端启动 \file{python -X utf8 app.py}，待就绪。在第二终端执行如下命令（重新定义 \file{$py}），完毕后可关闭第一终端。这个早期流程复用 NF4 和 Q8 两组结果；公开新闻表全部来自前面三模型评估单独的一轮。
+\begin{cmd}
+$py = (Resolve-Path .venv-train\Scripts\python.exe).Path
+& $py training/evaluate_deployment.py
+& $py training/plot_results.py
+& $py training/finalize_model.py
+\end{cmd}
+\begin{dataTable}{p{.38\linewidth}X}
+阶段验收位置 & 应当看到的证据\\\midrule
+\file{training/data_public/manifest.json} & 训练句对和文档数，固定的划分哈希。\\
+\file{training/runs/public_v1/summary.json} & 20,000 次样本计算，1,250 次更新，设备、峰值与成功标记。\\
+\file{training/runs/public_v1/best_step.json} & 按验证损失被选中的步，历史最佳为 1,250。\\
+\file{training/results/public_evaluation/} & 三项条件共 3,264 条预测，每个条件 1,088 条。\\
+\file{training/results/public/} & 三幅 PNG、统一报告数据，以及固定样例的原文和译文。\\
+\file{models/mt-public-peft/} & 模型卡、配置、权重，能追溯到基础模型 revision。\\
+\end{dataTable}

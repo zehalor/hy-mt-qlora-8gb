@@ -1,0 +1,18 @@
+{
+  "smoke": false,
+  "max_length": 256,
+  "steps": 120,
+  "accumulation": 8,
+  "lr": 0.0001,
+  "output": "training/runs/domain",
+  "seed": 20261111,
+  "rank": 8,
+  "alpha": 16,
+  "dropout": 0.05,
+  "quantization": "NF4 + double quantization",
+  "compute_dtype": "bfloat16",
+  "attention": "sdpa",
+  "gradient_checkpointing": true,
+  "micro_batch": 1,
+  "base_revision": "9a341cd1b679d3efd23b46e847b01745a71ed792"
+}

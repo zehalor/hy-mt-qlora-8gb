@@ -1,0 +1,21 @@
+{
+  "base": "models/Hy-MT2-1.8B-Q8_0.gguf",
+  "adapters": {
+    "small_data": {
+      "path": "models\\mt-domain-lora.gguf",
+      "sha256": "767cd7f1340b74edb319069d94c7d11ef70445cfbc576a8c0d0a4de4a7764d36"
+    },
+    "public_data": {
+      "path": "models\\mt-public-lora.gguf",
+      "sha256": "b647e7e9c8a2f982d37a198f3bc5b4898e7a8bdf77171fae40cf09aeff36c5c8"
+    }
+  },
+  "data_sha256": {
+    "training/data_public/test.jsonl": "57140fa877865ddae9acf32b3bf94e5e0cc01b341d17f95e585a3b19730fbbd7",
+    "training/data_public/flores_test.jsonl": "c6312c3046ac026a234debac14886b9a27cff226e99512d483fdef9fbfba0b79",
+    "training/data/test.jsonl": "5d25b8b67f0f18e6b9f5879f63573e63edfaa7c5eaa9d5e871a30f5b36755e5c",
+    "training/data/general.jsonl": "505440e8398527d9431871a6f19d7b4dcba196c3b2edf9823200d5ba0e4a7642",
+    "training/data_public/evaluation_protocol.json": "db89cf26ec17ef8033bcb39a4a1030d35ff4b5dca784f0f098baa3f46735b5ec"
+  },
+  "base_sha256": "5c3fe0b1408a5ceb0143184ef247b11b579c525f4b02b060e6c851bb76fef1a4"
+}

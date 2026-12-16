@@ -1,0 +1,57 @@
+\chapter{从浏览器输入到最后一个译文事件}\label{ch:service}
+\section{服务如何装入模型}
+用户打开回环地址的 7860 端口。Python 标准库的 \file{ThreadingHTTPServer} 提供页面和项目自己的接口。后台工作线程在另一个回环端口 7861 启动 llama.cpp。访问页面只能证明 Python 服务已启动；只有引擎的 \file{/health} 返回 200，网页才报告模型就绪。引擎输出写入 \file{results/engine.log}。加载失败时先读这个文件，再核对启动参数。
+\begin{cmd}
+llama-server.exe -m <Q8基础模型> --host 127.0.0.1 --port 7861
+    -c 8192 -ngl 99 --parallel 1 --jinja -t 8
+    --lora <课程适配器> --lora <公开语料适配器>
+    --lora-init-without-apply
+\end{cmd}
+以上分行表示一条命令的参数；正常运行由 Python 构造参数列表。8192 是引擎上下文的词元容量，包含提示和输出。99 是请求放到 GPU 的层数上限，对本模型足以覆盖所有可卸载层。\file{--parallel 1} 设置一个推理槽。8 是 CPU 线程参数。Jinja 模板把用户消息包装成底座能识别的对话格式。停止 Python 服务时主进程结束自己启动的子进程。
+\section{三种模式共用一份 Q8 权重}
+Q8\_0 文件容纳量化后的基础张量及模型元数据，磁盘实测为 1,908,528,192 字节。GGUF 是引擎读写模型信息和张量的容器。训练用 HF 目录还带词表、聊天模板、模型配置和权重；PEFT 目录描述改动了哪些线性层及其增量。转换器用 HF 基础配置解释 PEFT 的张量名、轴与形状，再输出单独的 GGUF LoRA 文件。
+\begin{dataTable}{lllX}
+模式标识 & 课程 scale & 公开 scale & 可用语言方向\\\midrule
+\file{general} & 0 & 0 & 12 个目标选项，可以自动理解源语言。\\
+\file{domain} & 1 & 0 & 显式中译英或英译中，课程术语合成数据。\\
+\file{public} & 0 & 1 & 显式中译英或英译中，新闻平行语料。\\
+\end{dataTable}
+两个文件均存在时注册顺序为课程、公开，对应引擎 ID 0 和 1。只存在一个时，其 ID 变为 0。启动和请求均枚举同一列表。列表在导入模块时生成，更换文件后重启。启动时引擎先加载而不应用增量，每次请求再显式发送所有已加载适配器的 0/1。空列表可能触发引擎默认值，致使“切回通用”仍带增量。回归检查固定一个源句，执行通用、课程、公开、再通用；开头与结尾的译文应一致。切换模式无需重新装载 1.91 GB 底座。
+\section{文本、段落和术语怎样处理}
+接口提供简体中文、英语、日语、韩语、法语、德语、西班牙语、俄语、葡萄牙语、意大利语、阿拉伯语和越南语。显式源语言与目标相同时拒绝请求。通用模式允许 \file{auto} 为源，直接省略提示中的来源语言。这里没有独立的语言分类器。
+\begin{enumerate}
+\item 输入先把 CRLF 规范成 LF，用捕获组拆出连续换行；全空白片段原样存储，其余片段送翻译。
+\item 段长超过 900 个 Python 字符时，在前 900 字符找最后一个符合规则的句末标点。中文识别句号、感叹号、问号和分号，英文标点后须接空白。若断点过早（小于 450），在窗口后半取最后一个空格，仍无合适位置就按第 900 个字符切开。
+\item 逐片段推理，换行按原次序插回。相邻译文间已经是空白时直接续接；否则中文、日文目标直接拼接，其他目标添加一个空格。前段出现的人名或代词没有显式随下一段提交，译法可能变化。
+\end{enumerate}
+例如输入“第一段。〈换行〉〈换行〉第二段。”，程序依次处理文本、两个换行、文本。翻译进度的分母为 2。若希望长篇中同一专名保持一致，可把源词与译名传入术语表，所有片段收到同一份提示。
+术语按非空行解析，在第一个等号处分割，剔除左右空白；缺少等号、任一端为空、超过 30 条都返回错误。术语文本还受 3,000 字符上限约束。下例是实际模板产生的用户消息。评估时术语表为空，以便测量权重带来的差别。
+\begin{cmd}
+Reference the following translations:
+类脑计算 => brain-inspired computing
+
+Translate the following text from Chinese into English. Note that you should only output the translated result without any additional explanation:
+
+我们学习类脑计算。
+\end{cmd}
+术语提示改变本次生成条件。模型仍在整个词表中选下一词元，因此可能改写术语、改变大小写或忽略提示。\file{glossary_applied=true} 记录已传入提示；若要测量遵循程度，需另外检查输出中实际出现的译法。
+\section{请求、逐段反馈与故障边界}
+\begin{dataTable}{p{.30\linewidth}X}
+入口或状态 & 调用者能观察到什么\\\midrule
+\file{GET /} & 单个 HTML 提供界面、样式与交互逻辑。\\
+\file{GET /api/status} & \file{ready}、\file{message}、语言表、两个适配器是否可用。\\
+\file{POST /api/translate} & UTF-8 JSON 请求。成功响应是每行一个事件的 NDJSON。\\
+400 / 404 & 输入、模式或适配器选择无效；或路径不存在。\\
+409 / 503 & 已有翻译占用任务锁；或本地模型尚未就绪。\\
+已发 200，随后出错 & 收到一行 \file{type=error}，或连接中断，没有最终成功事件。\\
+\end{dataTable}
+服务预先拒绝空体和超过 200,000 字节的请求。输入原文上限为 20,000 字符。服务创建翻译生成器，首先取出 \file{start}，使输入校验在发送 HTTP 成功响应前执行；随后用非阻塞锁占用任务槽。每个有效片段对内层 \file{/v1/chat/completions} 做一次同步请求，使用贪心解码、最多生成 2048 词元、重复惩罚 1.05、种子 20261106、最长等待 180 秒。正式三组评估另固定输出上限为 512。引擎以 \file{finish_reason=length} 结束或返回空文本时抛出错误，避免把半句当成成功译文。
+\begin{cmd}
+$body = @{text='今天下午有一场会议。';source='zh';target='en';mode='public'} | ConvertTo-Json
+$r = Invoke-WebRequest -UseBasicParsing -Method POST -Uri http://127.0.0.1:7860/api/translate -ContentType 'application/json; charset=utf-8' -Body ([Text.Encoding]::UTF8.GetBytes($body))
+$r.Content.Trim() -split "\n" | ForEach-Object { $_ | ConvertFrom-Json }
+\end{cmd}
+响应依次有 \file{start(total)}、每段一次 \file{progress(completed,total,text)} 和 \file{done}。进度事件携带截至该段的全部译文，客户端应以其替换显示内容。最终事件含用时、段数、模型、模式、生成词元数及是否传入术语。上例在本次重放得到 \emph{There will be a meeting this afternoon.}，9 个输出词元。计时不含模型冷启动。长段落内部的词元不会实时显示。
+\section{浏览器怎样分辨完成和中断}
+页面用 Fetch 读取响应，\file{TextDecoder} 按流解码 UTF-8，再把未凑够一行的字符串留到下一块。一个汉字的字节和一条 JSON 都可能跨网络块，所以不能对每个块单独做 JSON 解析。只在读到换行后处理事件，只在收到 \file{done} 后保存历史。任务进行时锁住模式、方向、导入及开始按钮，避免页面选项与已提交的请求发生错位。
+最近六条翻译存入该浏览器源的 \file{localStorage}，包括原文、译文、方向、模式和术语。恢复历史不会推理，清除历史也不影响模型。TXT 导入按 UTF-8 严格解码并检查 100,000 字节和页面的 20,000 长度上限。JavaScript 字符串长度以 UTF-16 代码单元计，部分扩展汉字或 emoji 会占两个；Python 按 Unicode 码点计。导出为纯文本。翻译在本地运行，浏览器仍可能保存用户输入。

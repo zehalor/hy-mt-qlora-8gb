@@ -1,0 +1,616 @@
+{
+  "memory": {
+    "smoke256": {
+      "success": true,
+      "trainable_parameters": 3407872,
+      "total_parameters": 1794488320,
+      "parameter_devices": [
+        "cuda:0"
+      ],
+      "linear4bit_modules": 224,
+      "optimizer_steps": 4,
+      "samples_processed": 16,
+      "adapter_hash_before": "5c7a9827157f241b6bfb81c5b866c7c6b06da53879109932c4e9336ad5bac1f9",
+      "adapter_hash_after": "9e2c69b1759948987473c176ff267903a4b559b01dd571481c579d765ded1ab7",
+      "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+      "total_mib": 8188.0,
+      "device_baseline_mib": 1377.6,
+      "device_peak_mib": 4512.9,
+      "device_training_peak_mib": 4512.9,
+      "torch_peak_allocated_mib": 2664.9,
+      "torch_peak_reserved_mib": 2976.0,
+      "sampling_interval_seconds": 0.1,
+      "elapsed_seconds": 15.18
+    },
+    "smoke512": {
+      "success": true,
+      "trainable_parameters": 3407872,
+      "total_parameters": 1794488320,
+      "parameter_devices": [
+        "cuda:0"
+      ],
+      "linear4bit_modules": 224,
+      "optimizer_steps": 2,
+      "samples_processed": 8,
+      "adapter_hash_before": "5c7a9827157f241b6bfb81c5b866c7c6b06da53879109932c4e9336ad5bac1f9",
+      "adapter_hash_after": "fe55b32a78f0c2aaa4b3efd3ceb271dcb8561b0267039d79e778d8d4655c5898",
+      "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+      "total_mib": 8188.0,
+      "device_baseline_mib": 1369.9,
+      "device_peak_mib": 4735.8,
+      "device_training_peak_mib": 4735.8,
+      "torch_peak_allocated_mib": 3085.4,
+      "torch_peak_reserved_mib": 3208.0,
+      "sampling_interval_seconds": 0.1,
+      "elapsed_seconds": 9.33
+    },
+    "domain": {
+      "success": true,
+      "trainable_parameters": 3407872,
+      "total_parameters": 1794488320,
+      "parameter_devices": [
+        "cuda:0"
+      ],
+      "linear4bit_modules": 224,
+      "optimizer_steps": 120,
+      "samples_processed": 960,
+      "adapter_hash_before": "5c7a9827157f241b6bfb81c5b866c7c6b06da53879109932c4e9336ad5bac1f9",
+      "adapter_hash_after": "66e16971c57820e3dfaedc317c23a98f0a45b33fcbb5facefc5495bbca910b55",
+      "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+      "total_mib": 8188.0,
+      "device_baseline_mib": 1370.2,
+      "device_peak_mib": 4569.0,
+      "device_training_peak_mib": 4569.0,
+      "torch_peak_allocated_mib": 2344.8,
+      "torch_peak_reserved_mib": 2988.0,
+      "sampling_interval_seconds": 0.1,
+      "elapsed_seconds": 683.55
+    }
+  },
+  "best": {
+    "step": 120,
+    "validation_loss": 0.5046011405698594
+  },
+  "initial_validation_loss": 1.1582130749520023,
+  "evaluation": {
+    "metrics": {
+      "general/base/all": {
+        "examples": 24,
+        "mean_sentence_chrfpp": 65.47226326357723,
+        "corpus_chrfpp": 73.81731654273706,
+        "matched_terms": 0,
+        "total_terms": 0,
+        "preferred_term_rate": null,
+        "mean_seconds": 0.15779166666666666
+      },
+      "general/base/de->en": {
+        "examples": 1,
+        "mean_sentence_chrfpp": 100.0,
+        "corpus_chrfpp": 100.0,
+        "matched_terms": 0,
+        "total_terms": 0,
+        "preferred_term_rate": null,
+        "mean_seconds": 0.096
+      },
+      "general/base/en->es": {
+        "examples": 1,
+        "mean_sentence_chrfpp": 100.0,
+        "corpus_chrfpp": 100.0,
+        "matched_terms": 0,
+        "total_terms": 0,
+        "preferred_term_rate": null,
+        "mean_seconds": 0.161
+      },
+      "general/base/en->fr": {
+        "examples": 1,
+        "mean_sentence_chrfpp": 100.0,
+        "corpus_chrfpp": 100.0,
+        "matched_terms": 0,
+        "total_terms": 0,
+        "preferred_term_rate": null,
+        "mean_seconds": 0.213
+      },
+      "general/base/en->zh": {
+        "examples": 8,
+        "mean_sentence_chrfpp": 48.77645971075863,
+        "corpus_chrfpp": 49.58067904092921,
+        "matched_terms": 0,
+        "total_terms": 0,
+        "preferred_term_rate": null,
+        "mean_seconds": 0.138625
+      },
+      "general/base/fr->zh": {
+        "examples": 1,
+        "mean_sentence_chrfpp": 100.0,
+        "corpus_chrfpp": 100.0,
+        "matched_terms": 0,
+        "total_terms": 0,
+        "preferred_term_rate": null,
+        "mean_seconds": 0.117
+      },
+      "general/base/ja->zh": {
+        "examples": 1,
+        "mean_sentence_chrfpp": 55.83114547906216,
+        "corpus_chrfpp": 55.83114547906216,
+        "matched_terms": 0,
+        "total_terms": 0,
+        "preferred_term_rate": null,
+        "mean_seconds": 0.098
+      },
+      "general/base/ko->zh": {
+        "examples": 1,
+        "mean_sentence_chrfpp": 33.34035192503509,
+        "corpus_chrfpp": 33.34035192503509,
+        "matched_terms": 0,
+        "total_terms": 0,
+        "preferred_term_rate": null,
+        "mean_seconds": 0.154
+      },
+      "general/base/zh->en": {
+        "examples": 8,
+        "mean_sentence_chrfpp": 70.685918989164,
+        "corpus_chrfpp": 70.12690892616614,
+        "matched_terms": 0,
+        "total_terms": 0,
+        "preferred_term_rate": null,
+        "mean_seconds": 0.17425
+      },
+      "general/base/zh->ja": {
+        "examples": 1,
+        "mean_sentence_chrfpp": 26.46379132237539,
+        "corpus_chrfpp": 26.46379132237539,
+        "matched_terms": 0,
+        "total_terms": 0,
+        "preferred_term_rate": null,
+        "mean_seconds": 0.138
+      },
+      "general/base/zh->ru": {
+        "examples": 1,
+        "mean_sentence_chrfpp": 100.0,
+        "corpus_chrfpp": 100.0,
+        "matched_terms": 0,
+        "total_terms": 0,
+        "preferred_term_rate": null,
+        "mean_seconds": 0.307
+      },
+      "general/adapted/all": {
+        "examples": 24,
+        "mean_sentence_chrfpp": 63.92276726469555,
+        "corpus_chrfpp": 72.4794506237984,
+        "matched_terms": 0,
+        "total_terms": 0,
+        "preferred_term_rate": null,
+        "mean_seconds": 0.16570833333333332
+      },
+      "general/adapted/de->en": {
+        "examples": 1,
+        "mean_sentence_chrfpp": 100.0,
+        "corpus_chrfpp": 100.0,
+        "matched_terms": 0,
+        "total_terms": 0,
+        "preferred_term_rate": null,
+        "mean_seconds": 0.105
+      },
+      "general/adapted/en->es": {
+        "examples": 1,
+        "mean_sentence_chrfpp": 100.0,
+        "corpus_chrfpp": 100.0,
+        "matched_terms": 0,
+        "total_terms": 0,
+        "preferred_term_rate": null,
+        "mean_seconds": 0.164
+      },
+      "general/adapted/en->fr": {
+        "examples": 1,
+        "mean_sentence_chrfpp": 100.0,
+        "corpus_chrfpp": 100.0,
+        "matched_terms": 0,
+        "total_terms": 0,
+        "preferred_term_rate": null,
+        "mean_seconds": 0.248
+      },
+      "general/adapted/en->zh": {
+        "examples": 8,
+        "mean_sentence_chrfpp": 48.876994262966164,
+        "corpus_chrfpp": 49.017071216989116,
+        "matched_terms": 0,
+        "total_terms": 0,
+        "preferred_term_rate": null,
+        "mean_seconds": 0.15337499999999998
+      },
+      "general/adapted/fr->zh": {
+        "examples": 1,
+        "mean_sentence_chrfpp": 100.0,
+        "corpus_chrfpp": 100.0,
+        "matched_terms": 0,
+        "total_terms": 0,
+        "preferred_term_rate": null,
+        "mean_seconds": 0.094
+      },
+      "general/adapted/ja->zh": {
+        "examples": 1,
+        "mean_sentence_chrfpp": 55.83114547906216,
+        "corpus_chrfpp": 55.83114547906216,
+        "matched_terms": 0,
+        "total_terms": 0,
+        "preferred_term_rate": null,
+        "mean_seconds": 0.093
+      },
+      "general/adapted/ko->zh": {
+        "examples": 1,
+        "mean_sentence_chrfpp": 9.91768848911706,
+        "corpus_chrfpp": 9.91768848911706,
+        "matched_terms": 0,
+        "total_terms": 0,
+        "preferred_term_rate": null,
+        "mean_seconds": 0.102
+      },
+      "general/adapted/zh->en": {
+        "examples": 8,
+        "mean_sentence_chrfpp": 68.86472936980117,
+        "corpus_chrfpp": 68.49929086630537,
+        "matched_terms": 0,
+        "total_terms": 0,
+        "preferred_term_rate": null,
+        "mean_seconds": 0.18875
+      },
+      "general/adapted/zh->ja": {
+        "examples": 1,
+        "mean_sentence_chrfpp": 26.46379132237539,
+        "corpus_chrfpp": 26.46379132237539,
+        "matched_terms": 0,
+        "total_terms": 0,
+        "preferred_term_rate": null,
+        "mean_seconds": 0.125
+      },
+      "general/adapted/zh->ru": {
+        "examples": 1,
+        "mean_sentence_chrfpp": 100.0,
+        "corpus_chrfpp": 100.0,
+        "matched_terms": 0,
+        "total_terms": 0,
+        "preferred_term_rate": null,
+        "mean_seconds": 0.309
+      },
+      "test/base/all": {
+        "examples": 64,
+        "mean_sentence_chrfpp": 60.03000524387387,
+        "corpus_chrfpp": 69.57156857656805,
+        "matched_terms": 55,
+        "total_terms": 82,
+        "preferred_term_rate": 0.6707317073170732,
+        "mean_seconds": 0.192203125
+      },
+      "test/base/en->zh": {
+        "examples": 32,
+        "mean_sentence_chrfpp": 46.215098196860964,
+        "corpus_chrfpp": 45.18296885765668,
+        "matched_terms": 29,
+        "total_terms": 41,
+        "preferred_term_rate": 0.7073170731707317,
+        "mean_seconds": 0.16978125
+      },
+      "test/base/zh->en": {
+        "examples": 32,
+        "mean_sentence_chrfpp": 73.84491229088678,
+        "corpus_chrfpp": 73.89628496287935,
+        "matched_terms": 26,
+        "total_terms": 41,
+        "preferred_term_rate": 0.6341463414634146,
+        "mean_seconds": 0.214625
+      },
+      "test/adapted/all": {
+        "examples": 64,
+        "mean_sentence_chrfpp": 64.11533438327767,
+        "corpus_chrfpp": 72.60318242111187,
+        "matched_terms": 70,
+        "total_terms": 82,
+        "preferred_term_rate": 0.8536585365853658,
+        "mean_seconds": 0.20046875
+      },
+      "test/adapted/en->zh": {
+        "examples": 32,
+        "mean_sentence_chrfpp": 51.57984382667962,
+        "corpus_chrfpp": 50.723000699213394,
+        "matched_terms": 35,
+        "total_terms": 41,
+        "preferred_term_rate": 0.8536585365853658,
+        "mean_seconds": 0.18625
+      },
+      "test/adapted/zh->en": {
+        "examples": 32,
+        "mean_sentence_chrfpp": 76.65082493987573,
+        "corpus_chrfpp": 76.4024188958597,
+        "matched_terms": 35,
+        "total_terms": 41,
+        "preferred_term_rate": 0.8536585365853658,
+        "mean_seconds": 0.2146875
+      }
+    },
+    "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+    "notes": "Actual Q8_0 GGUF deployment. Same fixed held-out inputs, prompt, and decoding; adapter scale explicitly 0 or 1. No retraining or checkpoint selection on these results. General multilingual adapted mode is diagnostic only; UI permits the adapter only for explicit zh/en."
+  },
+  "training_evaluation": {
+    "metrics": {
+      "general/base/all": {
+        "examples": 24,
+        "mean_sentence_chrfpp": 63.596698482674846,
+        "corpus_chrfpp": 70.25296669441016,
+        "matched_terms": 0,
+        "total_terms": 0,
+        "preferred_term_rate": null,
+        "mean_seconds": 1.214625
+      },
+      "general/base/de->en": {
+        "examples": 1,
+        "mean_sentence_chrfpp": 100.0,
+        "corpus_chrfpp": 100.0,
+        "matched_terms": 0,
+        "total_terms": 0,
+        "preferred_term_rate": null,
+        "mean_seconds": 0.751
+      },
+      "general/base/en->es": {
+        "examples": 1,
+        "mean_sentence_chrfpp": 100.0,
+        "corpus_chrfpp": 100.0,
+        "matched_terms": 0,
+        "total_terms": 0,
+        "preferred_term_rate": null,
+        "mean_seconds": 1.315
+      },
+      "general/base/en->fr": {
+        "examples": 1,
+        "mean_sentence_chrfpp": 60.1865551108182,
+        "corpus_chrfpp": 60.1865551108182,
+        "matched_terms": 0,
+        "total_terms": 0,
+        "preferred_term_rate": null,
+        "mean_seconds": 1.953
+      },
+      "general/base/en->zh": {
+        "examples": 8,
+        "mean_sentence_chrfpp": 53.059866497929534,
+        "corpus_chrfpp": 53.21366186693366,
+        "matched_terms": 0,
+        "total_terms": 0,
+        "preferred_term_rate": null,
+        "mean_seconds": 1.04175
+      },
+      "general/base/fr->zh": {
+        "examples": 1,
+        "mean_sentence_chrfpp": 100.0,
+        "corpus_chrfpp": 100.0,
+        "matched_terms": 0,
+        "total_terms": 0,
+        "preferred_term_rate": null,
+        "mean_seconds": 0.719
+      },
+      "general/base/ja->zh": {
+        "examples": 1,
+        "mean_sentence_chrfpp": 33.637117763483545,
+        "corpus_chrfpp": 33.637117763483545,
+        "matched_terms": 0,
+        "total_terms": 0,
+        "preferred_term_rate": null,
+        "mean_seconds": 0.819
+      },
+      "general/base/ko->zh": {
+        "examples": 1,
+        "mean_sentence_chrfpp": 39.76650012858901,
+        "corpus_chrfpp": 39.76650012858901,
+        "matched_terms": 0,
+        "total_terms": 0,
+        "preferred_term_rate": null,
+        "mean_seconds": 1.016
+      },
+      "general/base/zh->en": {
+        "examples": 8,
+        "mean_sentence_chrfpp": 71.14369796557125,
+        "corpus_chrfpp": 70.76953754542866,
+        "matched_terms": 0,
+        "total_terms": 0,
+        "preferred_term_rate": null,
+        "mean_seconds": 1.38475
+      },
+      "general/base/zh->ja": {
+        "examples": 1,
+        "mean_sentence_chrfpp": 26.46379132237539,
+        "corpus_chrfpp": 26.46379132237539,
+        "matched_terms": 0,
+        "total_terms": 0,
+        "preferred_term_rate": null,
+        "mean_seconds": 0.868
+      },
+      "general/base/zh->ru": {
+        "examples": 1,
+        "mean_sentence_chrfpp": 72.63828355092407,
+        "corpus_chrfpp": 72.63828355092407,
+        "matched_terms": 0,
+        "total_terms": 0,
+        "preferred_term_rate": null,
+        "mean_seconds": 2.298
+      },
+      "general/adapted/all": {
+        "examples": 24,
+        "mean_sentence_chrfpp": 66.23500672796216,
+        "corpus_chrfpp": 71.47117066632026,
+        "matched_terms": 0,
+        "total_terms": 0,
+        "preferred_term_rate": null,
+        "mean_seconds": 1.559
+      },
+      "general/adapted/de->en": {
+        "examples": 1,
+        "mean_sentence_chrfpp": 100.0,
+        "corpus_chrfpp": 100.0,
+        "matched_terms": 0,
+        "total_terms": 0,
+        "preferred_term_rate": null,
+        "mean_seconds": 1.024
+      },
+      "general/adapted/en->es": {
+        "examples": 1,
+        "mean_sentence_chrfpp": 100.0,
+        "corpus_chrfpp": 100.0,
+        "matched_terms": 0,
+        "total_terms": 0,
+        "preferred_term_rate": null,
+        "mean_seconds": 1.829
+      },
+      "general/adapted/en->fr": {
+        "examples": 1,
+        "mean_sentence_chrfpp": 88.3714685089803,
+        "corpus_chrfpp": 88.3714685089803,
+        "matched_terms": 0,
+        "total_terms": 0,
+        "preferred_term_rate": null,
+        "mean_seconds": 2.572
+      },
+      "general/adapted/en->zh": {
+        "examples": 8,
+        "mean_sentence_chrfpp": 53.313689770992276,
+        "corpus_chrfpp": 52.80476662361286,
+        "matched_terms": 0,
+        "total_terms": 0,
+        "preferred_term_rate": null,
+        "mean_seconds": 1.302
+      },
+      "general/adapted/fr->zh": {
+        "examples": 1,
+        "mean_sentence_chrfpp": 100.0,
+        "corpus_chrfpp": 100.0,
+        "matched_terms": 0,
+        "total_terms": 0,
+        "preferred_term_rate": null,
+        "mean_seconds": 1.12
+      },
+      "general/adapted/ja->zh": {
+        "examples": 1,
+        "mean_sentence_chrfpp": 100.0,
+        "corpus_chrfpp": 100.0,
+        "matched_terms": 0,
+        "total_terms": 0,
+        "preferred_term_rate": null,
+        "mean_seconds": 0.871
+      },
+      "general/adapted/ko->zh": {
+        "examples": 1,
+        "mean_sentence_chrfpp": 18.67798867798868,
+        "corpus_chrfpp": 18.67798867798868,
+        "matched_terms": 0,
+        "total_terms": 0,
+        "preferred_term_rate": null,
+        "mean_seconds": 1.139
+      },
+      "general/adapted/zh->en": {
+        "examples": 8,
+        "mean_sentence_chrfpp": 69.62238890536067,
+        "corpus_chrfpp": 69.49570118689753,
+        "matched_terms": 0,
+        "total_terms": 0,
+        "preferred_term_rate": null,
+        "mean_seconds": 1.7615
+      },
+      "general/adapted/zh->ja": {
+        "examples": 1,
+        "mean_sentence_chrfpp": 26.46379132237539,
+        "corpus_chrfpp": 26.46379132237539,
+        "matched_terms": 0,
+        "total_terms": 0,
+        "preferred_term_rate": null,
+        "mean_seconds": 1.246
+      },
+      "general/adapted/zh->ru": {
+        "examples": 1,
+        "mean_sentence_chrfpp": 72.63828355092407,
+        "corpus_chrfpp": 72.63828355092407,
+        "matched_terms": 0,
+        "total_terms": 0,
+        "preferred_term_rate": null,
+        "mean_seconds": 3.107
+      },
+      "test/base/all": {
+        "examples": 64,
+        "mean_sentence_chrfpp": 58.351939796365656,
+        "corpus_chrfpp": 66.47821654883332,
+        "matched_terms": 51,
+        "total_terms": 82,
+        "preferred_term_rate": 0.6219512195121951,
+        "mean_seconds": 1.49478125
+      },
+      "test/base/en->zh": {
+        "examples": 32,
+        "mean_sentence_chrfpp": 46.48739772600092,
+        "corpus_chrfpp": 45.2910110082554,
+        "matched_terms": 26,
+        "total_terms": 41,
+        "preferred_term_rate": 0.6341463414634146,
+        "mean_seconds": 1.38165625
+      },
+      "test/base/zh->en": {
+        "examples": 32,
+        "mean_sentence_chrfpp": 70.21648186673039,
+        "corpus_chrfpp": 70.2965089608801,
+        "matched_terms": 25,
+        "total_terms": 41,
+        "preferred_term_rate": 0.6097560975609756,
+        "mean_seconds": 1.60790625
+      },
+      "test/adapted/all": {
+        "examples": 64,
+        "mean_sentence_chrfpp": 64.42827461793513,
+        "corpus_chrfpp": 70.7756555462793,
+        "matched_terms": 77,
+        "total_terms": 82,
+        "preferred_term_rate": 0.9390243902439024,
+        "mean_seconds": 1.8889375
+      },
+      "test/adapted/en->zh": {
+        "examples": 32,
+        "mean_sentence_chrfpp": 55.09804865970587,
+        "corpus_chrfpp": 54.370047318487025,
+        "matched_terms": 39,
+        "total_terms": 41,
+        "preferred_term_rate": 0.9512195121951219,
+        "mean_seconds": 1.73628125
+      },
+      "test/adapted/zh->en": {
+        "examples": 32,
+        "mean_sentence_chrfpp": 73.75850057616438,
+        "corpus_chrfpp": 73.57365893365848,
+        "matched_terms": 38,
+        "total_terms": 41,
+        "preferred_term_rate": 0.926829268292683,
+        "mean_seconds": 2.04159375
+      }
+    },
+    "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+    "notes": "Scores are reference similarity and preferred-term matching, not translation accuracy. AI-assisted synthetic references. No glossary prompt used. Same NF4 base for both conditions."
+  },
+  "examples": [
+    {
+      "id": "test_07_zh_en",
+      "text": "请先检查梯度消失，再决定是否增加网络深度。",
+      "source": "zh",
+      "target": "en",
+      "reference": "Please check for vanishing gradients before deciding whether to increase the network depth.",
+      "base": "Please first check for gradient vanishing, and then decide whether to increase the network depth.",
+      "adapted": "First, check for vanishing gradients before deciding whether to increase the network depth.",
+      "chrf_delta": 22.742974758370494,
+      "term_delta": 1
+    },
+    {
+      "id": "test_18_zh_en",
+      "text": "参数高效微调使学生能够在消费级显卡上进行实验。",
+      "source": "zh",
+      "target": "en",
+      "reference": "Parameter-efficient fine-tuning allows students to conduct experiments on consumer GPUs.",
+      "base": "Parameter-efficient fine-tuning allows students to conduct experiments on consumer-grade graphics cards.",
+      "adapted": "Parameter-efficient fine-tuning enables students to experiment on consumer-grade GPUs.",
+      "chrf_delta": -21.55088615689749,
+      "term_delta": 0
+    }
+  ],
+  "example_selection": "Q8 deployment: largest preferred-term improvement (tie: chrF++), and largest chrF++ decline. Illustrative only; aggregate scores use all test sentences."
+}

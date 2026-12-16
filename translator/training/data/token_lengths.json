@@ -1,0 +1,26 @@
+{
+  "train": {
+    "examples": 600,
+    "min_tokens": 42,
+    "max_tokens": 61,
+    "mean_tokens": 48.61666666666667
+  },
+  "validation": {
+    "examples": 32,
+    "min_tokens": 42,
+    "max_tokens": 59,
+    "mean_tokens": 50.75
+  },
+  "test": {
+    "examples": 64,
+    "min_tokens": 45,
+    "max_tokens": 70,
+    "mean_tokens": 54.84375
+  },
+  "general": {
+    "examples": 24,
+    "min_tokens": 43,
+    "max_tokens": 62,
+    "mean_tokens": 49.708333333333336
+  }
+}

@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.jsonl -text
+*.json -text
+*.csv -text
+*.gguf binary
+*.safetensors binary
+translator/training/data_public/raw/* -text

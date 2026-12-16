@@ -1,0 +1,16 @@
+[
+  {
+    "step": 1,
+    "train_loss": 0.3651367500424385,
+    "gradient_norm": 2.4508779048919678,
+    "lr": 0.0001,
+    "step_seconds": 2.877
+  },
+  {
+    "step": 2,
+    "train_loss": 0.8355547119863331,
+    "gradient_norm": 3.150036334991455,
+    "lr": 1e-05,
+    "step_seconds": 2.415
+  }
+]

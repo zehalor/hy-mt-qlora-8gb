@@ -1,0 +1,199 @@
+{
+  "status": {
+    "ready": true,
+    "message": "本地模型就绪",
+    "languages": {
+      "zh": [
+        "简体中文",
+        "Chinese"
+      ],
+      "en": [
+        "英语",
+        "English"
+      ],
+      "ja": [
+        "日语",
+        "Japanese"
+      ],
+      "ko": [
+        "韩语",
+        "Korean"
+      ],
+      "fr": [
+        "法语",
+        "French"
+      ],
+      "de": [
+        "德语",
+        "German"
+      ],
+      "es": [
+        "西班牙语",
+        "Spanish"
+      ],
+      "ru": [
+        "俄语",
+        "Russian"
+      ],
+      "pt": [
+        "葡萄牙语",
+        "Portuguese"
+      ],
+      "it": [
+        "意大利语",
+        "Italian"
+      ],
+      "ar": [
+        "阿拉伯语",
+        "Arabic"
+      ],
+      "vi": [
+        "越南语",
+        "Vietnamese"
+      ]
+    },
+    "domain_available": true,
+    "public_available": true
+  },
+  "requests": [
+    {
+      "request": {
+        "text": "The term safari in popular use refers to overland travel to view the stunning African wildlife, particularly on savanna.",
+        "source": "en",
+        "target": "zh",
+        "mode": "general"
+      },
+      "status": 200,
+      "result": {
+        "type": "done",
+        "text": "在通俗用语中，“safari”指的是前往非洲草原观赏令人惊叹的野生动物之旅。",
+        "segments": 1,
+        "output_tokens": 20,
+        "seconds": 0.57,
+        "model": "Hy-MT2-1.8B / Q8_0",
+        "mode": "general",
+        "glossary_applied": false
+      }
+    },
+    {
+      "request": {
+        "text": "The term safari in popular use refers to overland travel to view the stunning African wildlife, particularly on savanna.",
+        "source": "en",
+        "target": "zh",
+        "mode": "domain"
+      },
+      "status": 200,
+      "result": {
+        "type": "done",
+        "text": "在通俗用语中，“safari”指的是前往非洲草原观赏令人惊叹的野生动物之旅。",
+        "segments": 1,
+        "output_tokens": 20,
+        "seconds": 0.36,
+        "model": "译境课程术语 / QLoRA",
+        "mode": "domain",
+        "glossary_applied": false
+      }
+    },
+    {
+      "request": {
+        "text": "The term safari in popular use refers to overland travel to view the stunning African wildlife, particularly on savanna.",
+        "source": "en",
+        "target": "zh",
+        "mode": "public"
+      },
+      "status": 200,
+      "result": {
+        "type": "done",
+        "text": "在通俗用法中，“safari”一词指的是前往非洲大草原观赏令人惊叹的野生动物的陆路旅行。",
+        "segments": 1,
+        "output_tokens": 25,
+        "seconds": 0.33,
+        "model": "译境公开语料 / QLoRA",
+        "mode": "public",
+        "glossary_applied": false
+      }
+    },
+    {
+      "request": {
+        "text": "The term safari in popular use refers to overland travel to view the stunning African wildlife, particularly on savanna.",
+        "source": "en",
+        "target": "zh",
+        "mode": "general"
+      },
+      "status": 200,
+      "result": {
+        "type": "done",
+        "text": "在通俗用语中，“safari”指的是前往非洲草原观赏令人惊叹的野生动物之旅。",
+        "segments": 1,
+        "output_tokens": 20,
+        "seconds": 0.24,
+        "model": "Hy-MT2-1.8B / Q8_0",
+        "mode": "general",
+        "glossary_applied": false
+      }
+    },
+    {
+      "request": {
+        "text": "会议将在周五下午两点开始。",
+        "source": "zh",
+        "target": "en",
+        "mode": "public"
+      },
+      "status": 200,
+      "result": {
+        "type": "done",
+        "text": "The meeting will begin at 2 p.m. on Friday.",
+        "segments": 1,
+        "output_tokens": 14,
+        "seconds": 0.23,
+        "model": "译境公开语料 / QLoRA",
+        "mode": "public",
+        "glossary_applied": false
+      }
+    },
+    {
+      "request": {
+        "text": "The meeting starts tomorrow morning.",
+        "source": "en",
+        "target": "fr",
+        "mode": "general"
+      },
+      "status": 200,
+      "result": {
+        "type": "done",
+        "text": "La réunion commence demain matin.",
+        "segments": 1,
+        "output_tokens": 10,
+        "seconds": 0.15,
+        "model": "Hy-MT2-1.8B / Q8_0",
+        "mode": "general",
+        "glossary_applied": false
+      }
+    },
+    {
+      "request": {
+        "text": "测试",
+        "source": "zh",
+        "target": "ja",
+        "mode": "public"
+      },
+      "status": 400,
+      "result": {
+        "error": "自训练模型用于中英双向，请明确选择中文和英语；其他语言使用通用翻译。"
+      }
+    },
+    {
+      "request": {
+        "text": "测试",
+        "source": "auto",
+        "target": "en",
+        "mode": "public"
+      },
+      "status": 400,
+      "result": {
+        "error": "自训练模型用于中英双向，请明确选择中文和英语；其他语言使用通用翻译。"
+      }
+    }
+  ],
+  "base_switch_roundtrip_equal": true
+}

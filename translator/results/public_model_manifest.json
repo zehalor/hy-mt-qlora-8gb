@@ -1,0 +1,17 @@
+{
+  "name": "机器翻译公开语料中英适配器",
+  "base_model": "tencent/Hy-MT2-1.8B",
+  "base_revision": "9a341cd1b679d3efd23b46e847b01745a71ed792",
+  "selected_step": 1250,
+  "training_examples": 20000,
+  "files": {
+    "models\\mt-public-peft\\adapter_model.safetensors": {
+      "bytes": 13665272,
+      "sha256": "e3a9c33146986a313239988858f9578ea774d5490fe3b81d80fa5c731c3b6b80"
+    },
+    "models\\mt-public-lora.gguf": {
+      "bytes": 6833664,
+      "sha256": "2bdb060c494174a67b7076c1ee4d0bc12d5fb80bb44f9f6ef050f8d8ad5e9c71"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "success": true,
+  "trainable_parameters": 3407872,
+  "total_parameters": 1794488320,
+  "parameter_devices": [
+    "cuda:0"
+  ],
+  "linear4bit_modules": 224,
+  "optimizer_steps": 4,
+  "samples_processed": 16,
+  "adapter_hash_before": "5c7a9827157f241b6bfb81c5b866c7c6b06da53879109932c4e9336ad5bac1f9",
+  "adapter_hash_after": "9e2c69b1759948987473c176ff267903a4b559b01dd571481c579d765ded1ab7",
+  "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "total_mib": 8188.0,
+  "device_baseline_mib": 1377.6,
+  "device_peak_mib": 4512.9,
+  "device_training_peak_mib": 4512.9,
+  "torch_peak_allocated_mib": 2664.9,
+  "torch_peak_reserved_mib": 2976.0,
+  "sampling_interval_seconds": 0.1,
+  "elapsed_seconds": 15.18
+}

@@ -1,0 +1,10 @@
+{
+  "repository": "tencent/Hy-MT2-1.8B",
+  "revision": "9a341cd1b679d3efd23b46e847b01745a71ed792",
+  "weights_bytes": 4077072784,
+  "weights_sha256": "29e9117a44c79f81857613601968ff482d8a23c2d6736a1710bba9e5ca4762e5",
+  "license": "Apache-2.0",
+  "download_channel": "curl.exe, explicit HTTP proxy",
+  "llama_cpp_converter_revision": "cd959bae99ff4bed22bef2604f45241c09bbb8c8",
+  "date": "2026-11-11"
+}

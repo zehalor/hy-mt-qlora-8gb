@@ -1,0 +1,13 @@
+{
+  "success": false,
+  "error": "TypeError(\"unsupported operand type(s) for +: 'BatchEncoding' and 'list'\")",
+  "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "total_mib": 8188.0,
+  "device_baseline_mib": 1373.7,
+  "device_peak_mib": 4418.9,
+  "device_training_peak_mib": 0,
+  "torch_peak_allocated_mib": 2176.2,
+  "torch_peak_reserved_mib": 2920.0,
+  "sampling_interval_seconds": 0.1,
+  "elapsed_seconds": 4.41
+}

@@ -1,0 +1,16 @@
+{
+  "name": "机器翻译课程术语",
+  "base_model": "tencent/Hy-MT2-1.8B",
+  "revision": "9a341cd1b679d3efd23b46e847b01745a71ed792",
+  "best_step": 120,
+  "files": {
+    "models\\mt-domain-peft\\adapter_model.safetensors": {
+      "bytes": 13665272,
+      "sha256": "9933258355c05e9b290609aae20db3f786a5550e0fc4fb38f8eada28673001f7"
+    },
+    "models\\mt-domain-lora.gguf": {
+      "bytes": 6833664,
+      "sha256": "121e7d5b7b5da531af7cb943e718dba54ba53591caf99b28edd39b5ca8d12182"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "step": 1,
+    "train_loss": 3.9152867794036865,
+    "gradient_norm": 3.867954730987549,
+    "lr": 2e-05,
+    "step_seconds": 1.436,
+    "samples_processed": 4,
+    "device_used_mib": 6984.4
+  },
+  {
+    "step": 2,
+    "train_loss": 2.408287763595581,
+    "gradient_norm": 2.856065273284912,
+    "lr": 1.3333333333333333e-05,
+    "step_seconds": 0.931,
+    "samples_processed": 8,
+    "device_used_mib": 7020.4
+  },
+  {
+    "step": 3,
+    "train_loss": 3.415541172027588,
+    "gradient_norm": 3.258805751800537,
+    "lr": 6.666666666666667e-06,
+    "step_seconds": 0.989,
+    "samples_processed": 12,
+    "device_used_mib": 7012.3
+  },
+  {
+    "step": 4,
+    "train_loss": 2.920121669769287,
+    "gradient_norm": 2.5766563415527344,
+    "lr": 2.0000000000000003e-06,
+    "step_seconds": 0.932,
+    "samples_processed": 16,
+    "device_used_mib": 7012.3
+  }
+]

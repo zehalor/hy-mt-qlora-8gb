@@ -1,0 +1,79 @@
+{
+  "seed": 20261112,
+  "raw_stats": {
+    "raw_pairs": 443677,
+    "basic_filter": 20171
+  },
+  "news_documents": 11143,
+  "maximum_training_tokens": 384,
+  "sources": [
+    {
+      "name": "News Commentary v18.1",
+      "url": "https://data.statmt.org/news-commentary/v18.1/training/news-commentary-v18.en-zh.tsv.gz",
+      "documentation": "https://data.statmt.org/news-commentary/README",
+      "usage": "WMT research data; packaging CC0, original texts retain their rights; see original README."
+    },
+    {
+      "name": "FLORES-200 devtest (evaluation only)",
+      "url": "https://dl.fbaipublicfiles.com/nllb/flores200_dataset.tar.gz",
+      "documentation": "https://github.com/facebookresearch/flores/tree/main/flores200",
+      "license": "CC-BY-SA 4.0"
+    }
+  ],
+  "notes": "Real public parallel texts, no AI-generated training/reference sentences. News split by document, reverse pairs stay together, normalized-side duplicates removed, all FLORES dev/devtest sides excluded from training. Independence is from this fine-tuning only; unknown base-model pretraining overlap cannot be excluded.",
+  "files": {
+    "validation": {
+      "examples": 400,
+      "sha256": "8785cf6742d80666c8da4466758465ae80db36965dfced4f9a9710b1adbe7ba8"
+    },
+    "test": {
+      "examples": 500,
+      "sha256": "57140fa877865ddae9acf32b3bf94e5e0cc01b341d17f95e585a3b19730fbbd7"
+    },
+    "train": {
+      "examples": 20000,
+      "sha256": "aa5944945f8b4119e37fef23d5efaba3baca12757532509ba580dae5e00df7ce"
+    },
+    "flores_test": {
+      "examples": 500,
+      "sha256": "c6312c3046ac026a234debac14886b9a27cff226e99512d483fdef9fbfba0b79"
+    }
+  },
+  "raw_files": {
+    "flores200_dataset.tar.gz": {
+      "bytes": 25585843,
+      "sha256": "b8b0b76783024b85797e5cc75064eb83fc5288b41e9654dabc7be6ae944011f6"
+    },
+    "news-commentary-README.txt": {
+      "bytes": 1288,
+      "sha256": "d5d5ebe895f8aad224221872cb4134539cb4febef4591518e99f64d1a52d94c5"
+    },
+    "news-commentary-v18.en-zh.tsv.gz": {
+      "bytes": 52457479,
+      "sha256": "7614fed06945d696123d1aa62e86103f71309d51b81c8a4292fd234e1e11bc95"
+    }
+  },
+  "lengths": {
+    "train": {
+      "min": 37,
+      "max": 291,
+      "mean": 78.5239,
+      "p95": 123,
+      "documents": 6413
+    },
+    "validation": {
+      "min": 38,
+      "max": 155,
+      "mean": 78.79,
+      "p95": 117,
+      "documents": 165
+    },
+    "test": {
+      "min": 40,
+      "max": 179,
+      "mean": 79.432,
+      "p95": 123,
+      "documents": 193
+    }
+  }
+}

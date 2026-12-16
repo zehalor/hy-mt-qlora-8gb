@@ -1,0 +1,258 @@
+{
+  "metrics": {
+    "general/base/all": {
+      "examples": 24,
+      "mean_sentence_chrfpp": 63.596698482674846,
+      "corpus_chrfpp": 70.25296669441016,
+      "matched_terms": 0,
+      "total_terms": 0,
+      "preferred_term_rate": null,
+      "mean_seconds": 1.214625
+    },
+    "general/base/de->en": {
+      "examples": 1,
+      "mean_sentence_chrfpp": 100.0,
+      "corpus_chrfpp": 100.0,
+      "matched_terms": 0,
+      "total_terms": 0,
+      "preferred_term_rate": null,
+      "mean_seconds": 0.751
+    },
+    "general/base/en->es": {
+      "examples": 1,
+      "mean_sentence_chrfpp": 100.0,
+      "corpus_chrfpp": 100.0,
+      "matched_terms": 0,
+      "total_terms": 0,
+      "preferred_term_rate": null,
+      "mean_seconds": 1.315
+    },
+    "general/base/en->fr": {
+      "examples": 1,
+      "mean_sentence_chrfpp": 60.1865551108182,
+      "corpus_chrfpp": 60.1865551108182,
+      "matched_terms": 0,
+      "total_terms": 0,
+      "preferred_term_rate": null,
+      "mean_seconds": 1.953
+    },
+    "general/base/en->zh": {
+      "examples": 8,
+      "mean_sentence_chrfpp": 53.059866497929534,
+      "corpus_chrfpp": 53.21366186693366,
+      "matched_terms": 0,
+      "total_terms": 0,
+      "preferred_term_rate": null,
+      "mean_seconds": 1.04175
+    },
+    "general/base/fr->zh": {
+      "examples": 1,
+      "mean_sentence_chrfpp": 100.0,
+      "corpus_chrfpp": 100.0,
+      "matched_terms": 0,
+      "total_terms": 0,
+      "preferred_term_rate": null,
+      "mean_seconds": 0.719
+    },
+    "general/base/ja->zh": {
+      "examples": 1,
+      "mean_sentence_chrfpp": 33.637117763483545,
+      "corpus_chrfpp": 33.637117763483545,
+      "matched_terms": 0,
+      "total_terms": 0,
+      "preferred_term_rate": null,
+      "mean_seconds": 0.819
+    },
+    "general/base/ko->zh": {
+      "examples": 1,
+      "mean_sentence_chrfpp": 39.76650012858901,
+      "corpus_chrfpp": 39.76650012858901,
+      "matched_terms": 0,
+      "total_terms": 0,
+      "preferred_term_rate": null,
+      "mean_seconds": 1.016
+    },
+    "general/base/zh->en": {
+      "examples": 8,
+      "mean_sentence_chrfpp": 71.14369796557125,
+      "corpus_chrfpp": 70.76953754542866,
+      "matched_terms": 0,
+      "total_terms": 0,
+      "preferred_term_rate": null,
+      "mean_seconds": 1.38475
+    },
+    "general/base/zh->ja": {
+      "examples": 1,
+      "mean_sentence_chrfpp": 26.46379132237539,
+      "corpus_chrfpp": 26.46379132237539,
+      "matched_terms": 0,
+      "total_terms": 0,
+      "preferred_term_rate": null,
+      "mean_seconds": 0.868
+    },
+    "general/base/zh->ru": {
+      "examples": 1,
+      "mean_sentence_chrfpp": 72.63828355092407,
+      "corpus_chrfpp": 72.63828355092407,
+      "matched_terms": 0,
+      "total_terms": 0,
+      "preferred_term_rate": null,
+      "mean_seconds": 2.298
+    },
+    "general/adapted/all": {
+      "examples": 24,
+      "mean_sentence_chrfpp": 66.23500672796216,
+      "corpus_chrfpp": 71.47117066632026,
+      "matched_terms": 0,
+      "total_terms": 0,
+      "preferred_term_rate": null,
+      "mean_seconds": 1.559
+    },
+    "general/adapted/de->en": {
+      "examples": 1,
+      "mean_sentence_chrfpp": 100.0,
+      "corpus_chrfpp": 100.0,
+      "matched_terms": 0,
+      "total_terms": 0,
+      "preferred_term_rate": null,
+      "mean_seconds": 1.024
+    },
+    "general/adapted/en->es": {
+      "examples": 1,
+      "mean_sentence_chrfpp": 100.0,
+      "corpus_chrfpp": 100.0,
+      "matched_terms": 0,
+      "total_terms": 0,
+      "preferred_term_rate": null,
+      "mean_seconds": 1.829
+    },
+    "general/adapted/en->fr": {
+      "examples": 1,
+      "mean_sentence_chrfpp": 88.3714685089803,
+      "corpus_chrfpp": 88.3714685089803,
+      "matched_terms": 0,
+      "total_terms": 0,
+      "preferred_term_rate": null,
+      "mean_seconds": 2.572
+    },
+    "general/adapted/en->zh": {
+      "examples": 8,
+      "mean_sentence_chrfpp": 53.313689770992276,
+      "corpus_chrfpp": 52.80476662361286,
+      "matched_terms": 0,
+      "total_terms": 0,
+      "preferred_term_rate": null,
+      "mean_seconds": 1.302
+    },
+    "general/adapted/fr->zh": {
+      "examples": 1,
+      "mean_sentence_chrfpp": 100.0,
+      "corpus_chrfpp": 100.0,
+      "matched_terms": 0,
+      "total_terms": 0,
+      "preferred_term_rate": null,
+      "mean_seconds": 1.12
+    },
+    "general/adapted/ja->zh": {
+      "examples": 1,
+      "mean_sentence_chrfpp": 100.0,
+      "corpus_chrfpp": 100.0,
+      "matched_terms": 0,
+      "total_terms": 0,
+      "preferred_term_rate": null,
+      "mean_seconds": 0.871
+    },
+    "general/adapted/ko->zh": {
+      "examples": 1,
+      "mean_sentence_chrfpp": 18.67798867798868,
+      "corpus_chrfpp": 18.67798867798868,
+      "matched_terms": 0,
+      "total_terms": 0,
+      "preferred_term_rate": null,
+      "mean_seconds": 1.139
+    },
+    "general/adapted/zh->en": {
+      "examples": 8,
+      "mean_sentence_chrfpp": 69.62238890536067,
+      "corpus_chrfpp": 69.49570118689753,
+      "matched_terms": 0,
+      "total_terms": 0,
+      "preferred_term_rate": null,
+      "mean_seconds": 1.7615
+    },
+    "general/adapted/zh->ja": {
+      "examples": 1,
+      "mean_sentence_chrfpp": 26.46379132237539,
+      "corpus_chrfpp": 26.46379132237539,
+      "matched_terms": 0,
+      "total_terms": 0,
+      "preferred_term_rate": null,
+      "mean_seconds": 1.246
+    },
+    "general/adapted/zh->ru": {
+      "examples": 1,
+      "mean_sentence_chrfpp": 72.63828355092407,
+      "corpus_chrfpp": 72.63828355092407,
+      "matched_terms": 0,
+      "total_terms": 0,
+      "preferred_term_rate": null,
+      "mean_seconds": 3.107
+    },
+    "test/base/all": {
+      "examples": 64,
+      "mean_sentence_chrfpp": 58.351939796365656,
+      "corpus_chrfpp": 66.47821654883332,
+      "matched_terms": 51,
+      "total_terms": 82,
+      "preferred_term_rate": 0.6219512195121951,
+      "mean_seconds": 1.49478125
+    },
+    "test/base/en->zh": {
+      "examples": 32,
+      "mean_sentence_chrfpp": 46.48739772600092,
+      "corpus_chrfpp": 45.2910110082554,
+      "matched_terms": 26,
+      "total_terms": 41,
+      "preferred_term_rate": 0.6341463414634146,
+      "mean_seconds": 1.38165625
+    },
+    "test/base/zh->en": {
+      "examples": 32,
+      "mean_sentence_chrfpp": 70.21648186673039,
+      "corpus_chrfpp": 70.2965089608801,
+      "matched_terms": 25,
+      "total_terms": 41,
+      "preferred_term_rate": 0.6097560975609756,
+      "mean_seconds": 1.60790625
+    },
+    "test/adapted/all": {
+      "examples": 64,
+      "mean_sentence_chrfpp": 64.42827461793513,
+      "corpus_chrfpp": 70.7756555462793,
+      "matched_terms": 77,
+      "total_terms": 82,
+      "preferred_term_rate": 0.9390243902439024,
+      "mean_seconds": 1.8889375
+    },
+    "test/adapted/en->zh": {
+      "examples": 32,
+      "mean_sentence_chrfpp": 55.09804865970587,
+      "corpus_chrfpp": 54.370047318487025,
+      "matched_terms": 39,
+      "total_terms": 41,
+      "preferred_term_rate": 0.9512195121951219,
+      "mean_seconds": 1.73628125
+    },
+    "test/adapted/zh->en": {
+      "examples": 32,
+      "mean_sentence_chrfpp": 73.75850057616438,
+      "corpus_chrfpp": 73.57365893365848,
+      "matched_terms": 38,
+      "total_terms": 41,
+      "preferred_term_rate": 0.926829268292683,
+      "mean_seconds": 2.04159375
+    }
+  },
+  "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+  "notes": "Scores are reference similarity and preferred-term matching, not translation accuracy. AI-assisted synthetic references. No glossary prompt used. Same NF4 base for both conditions."
+}

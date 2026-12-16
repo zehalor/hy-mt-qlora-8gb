@@ -1,0 +1,552 @@
+{
+  "metrics": {
+    "domain_check/base/all": {
+      "examples": 64,
+      "mean_sentence_chrfpp": 58.65934512451911,
+      "mean_seconds": 0.186234375,
+      "truncated": 0
+    },
+    "domain_check/base/en->zh": {
+      "examples": 32,
+      "mean_sentence_chrfpp": 43.473777958151445,
+      "mean_seconds": 0.172875,
+      "truncated": 0,
+      "corpus_chrfpp": 42.686394853231505,
+      "bleu": 51.523824049239686,
+      "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:zh|smooth:exp|version:2.6.0"
+    },
+    "domain_check/base/zh->en": {
+      "examples": 32,
+      "mean_sentence_chrfpp": 73.84491229088678,
+      "mean_seconds": 0.19959375000000001,
+      "truncated": 0,
+      "corpus_chrfpp": 73.89628496287935,
+      "bleu": 44.625510571666474,
+      "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0"
+    },
+    "domain_check/small_data/all": {
+      "examples": 64,
+      "mean_sentence_chrfpp": 61.64537375988051,
+      "mean_seconds": 0.20715625,
+      "truncated": 0
+    },
+    "domain_check/small_data/en->zh": {
+      "examples": 32,
+      "mean_sentence_chrfpp": 47.950327031495355,
+      "mean_seconds": 0.1948125,
+      "truncated": 0,
+      "corpus_chrfpp": 47.10516281284959,
+      "bleu": 58.95274457988632,
+      "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:zh|smooth:exp|version:2.6.0"
+    },
+    "domain_check/small_data/zh->en": {
+      "examples": 32,
+      "mean_sentence_chrfpp": 75.34042048826568,
+      "mean_seconds": 0.2195,
+      "truncated": 0,
+      "corpus_chrfpp": 75.44161750034411,
+      "bleu": 47.313645316711636,
+      "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0"
+    },
+    "domain_check/public_data/all": {
+      "examples": 64,
+      "mean_sentence_chrfpp": 59.34712870282537,
+      "mean_seconds": 0.21234375,
+      "truncated": 0
+    },
+    "domain_check/public_data/en->zh": {
+      "examples": 32,
+      "mean_sentence_chrfpp": 45.1908444056985,
+      "mean_seconds": 0.1969375,
+      "truncated": 0,
+      "corpus_chrfpp": 44.2039208116994,
+      "bleu": 53.152341674601104,
+      "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:zh|smooth:exp|version:2.6.0"
+    },
+    "domain_check/public_data/zh->en": {
+      "examples": 32,
+      "mean_sentence_chrfpp": 73.50341299995223,
+      "mean_seconds": 0.22774999999999998,
+      "truncated": 0,
+      "corpus_chrfpp": 73.54272312194476,
+      "bleu": 43.566471248156574,
+      "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0"
+    },
+    "flores_test/base/all": {
+      "examples": 500,
+      "mean_sentence_chrfpp": 42.974281400112595,
+      "mean_seconds": 0.30609,
+      "truncated": 0
+    },
+    "flores_test/base/en->zh": {
+      "examples": 250,
+      "mean_sentence_chrfpp": 32.31205747558618,
+      "mean_seconds": 0.281184,
+      "truncated": 0,
+      "corpus_chrfpp": 28.43208085482311,
+      "bleu": 42.61559174651319,
+      "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:zh|smooth:exp|version:2.6.0"
+    },
+    "flores_test/base/zh->en": {
+      "examples": 250,
+      "mean_sentence_chrfpp": 53.636505324639,
+      "mean_seconds": 0.330996,
+      "truncated": 0,
+      "corpus_chrfpp": 53.39430854087263,
+      "bleu": 23.089424074844104,
+      "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0"
+    },
+    "flores_test/small_data/all": {
+      "examples": 500,
+      "mean_sentence_chrfpp": 43.69464387449271,
+      "mean_seconds": 0.329848,
+      "truncated": 0
+    },
+    "flores_test/small_data/en->zh": {
+      "examples": 250,
+      "mean_sentence_chrfpp": 32.84658781656186,
+      "mean_seconds": 0.304196,
+      "truncated": 0,
+      "corpus_chrfpp": 28.599567989196935,
+      "bleu": 44.324058426086566,
+      "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:zh|smooth:exp|version:2.6.0"
+    },
+    "flores_test/small_data/zh->en": {
+      "examples": 250,
+      "mean_sentence_chrfpp": 54.54269993242357,
+      "mean_seconds": 0.3555,
+      "truncated": 0,
+      "corpus_chrfpp": 54.125560521939384,
+      "bleu": 25.08223064702324,
+      "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0"
+    },
+    "flores_test/public_data/all": {
+      "examples": 500,
+      "mean_sentence_chrfpp": 43.7723390180998,
+      "mean_seconds": 0.336078,
+      "truncated": 0
+    },
+    "flores_test/public_data/en->zh": {
+      "examples": 250,
+      "mean_sentence_chrfpp": 32.97644317560221,
+      "mean_seconds": 0.309412,
+      "truncated": 0,
+      "corpus_chrfpp": 29.05077413991382,
+      "bleu": 44.67632895029089,
+      "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:zh|smooth:exp|version:2.6.0"
+    },
+    "flores_test/public_data/zh->en": {
+      "examples": 250,
+      "mean_sentence_chrfpp": 54.56823486059738,
+      "mean_seconds": 0.36274399999999996,
+      "truncated": 0,
+      "corpus_chrfpp": 54.24714162165234,
+      "bleu": 24.919710467883526,
+      "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0"
+    },
+    "general_check/base/all": {
+      "examples": 24,
+      "mean_sentence_chrfpp": 66.63322576001512,
+      "mean_seconds": 0.157,
+      "truncated": 0
+    },
+    "general_check/base/de->en": {
+      "examples": 1,
+      "mean_sentence_chrfpp": 100.0,
+      "mean_seconds": 0.096,
+      "truncated": 0,
+      "corpus_chrfpp": 100.0,
+      "bleu": 100.00000000000004,
+      "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0"
+    },
+    "general_check/base/en->es": {
+      "examples": 1,
+      "mean_sentence_chrfpp": 100.0,
+      "mean_seconds": 0.152,
+      "truncated": 0,
+      "corpus_chrfpp": 100.0,
+      "bleu": 100.00000000000004,
+      "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0"
+    },
+    "general_check/base/en->fr": {
+      "examples": 1,
+      "mean_sentence_chrfpp": 100.0,
+      "mean_seconds": 0.23,
+      "truncated": 0,
+      "corpus_chrfpp": 100.0,
+      "bleu": 100.00000000000004,
+      "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0"
+    },
+    "general_check/base/en->zh": {
+      "examples": 8,
+      "mean_sentence_chrfpp": 52.2593472000723,
+      "mean_seconds": 0.13637500000000002,
+      "truncated": 0,
+      "corpus_chrfpp": 52.791681640899014,
+      "bleu": 61.58185796104005,
+      "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:zh|smooth:exp|version:2.6.0"
+    },
+    "general_check/base/fr->zh": {
+      "examples": 1,
+      "mean_sentence_chrfpp": 100.0,
+      "mean_seconds": 0.115,
+      "truncated": 0,
+      "corpus_chrfpp": 100.0,
+      "bleu": 100.00000000000004,
+      "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:zh|smooth:exp|version:2.6.0"
+    },
+    "general_check/base/ja->zh": {
+      "examples": 1,
+      "mean_sentence_chrfpp": 55.83114547906216,
+      "mean_seconds": 0.104,
+      "truncated": 0,
+      "corpus_chrfpp": 55.83114547906216,
+      "bleu": 63.404662770468576,
+      "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:zh|smooth:exp|version:2.6.0"
+    },
+    "general_check/base/ko->zh": {
+      "examples": 1,
+      "mean_sentence_chrfpp": 33.34035192503509,
+      "mean_seconds": 0.142,
+      "truncated": 0,
+      "corpus_chrfpp": 33.34035192503509,
+      "bleu": 38.17666460451127,
+      "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:zh|smooth:exp|version:2.6.0"
+    },
+    "general_check/base/zh->en": {
+      "examples": 8,
+      "mean_sentence_chrfpp": 70.685918989164,
+      "mean_seconds": 0.17412499999999997,
+      "truncated": 0,
+      "corpus_chrfpp": 70.12690892616614,
+      "bleu": 53.27509004414373,
+      "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0"
+    },
+    "general_check/base/zh->ja": {
+      "examples": 1,
+      "mean_sentence_chrfpp": 26.46379132237539,
+      "mean_seconds": 0.145,
+      "truncated": 0,
+      "corpus_chrfpp": 26.46379132237539,
+      "bleu": 0.0,
+      "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0"
+    },
+    "general_check/base/zh->ru": {
+      "examples": 1,
+      "mean_sentence_chrfpp": 100.0,
+      "mean_seconds": 0.3,
+      "truncated": 0,
+      "corpus_chrfpp": 100.0,
+      "bleu": 100.00000000000004,
+      "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0"
+    },
+    "general_check/small_data/all": {
+      "examples": 24,
+      "mean_sentence_chrfpp": 63.410184501633786,
+      "mean_seconds": 0.17120833333333332,
+      "truncated": 0
+    },
+    "general_check/small_data/de->en": {
+      "examples": 1,
+      "mean_sentence_chrfpp": 100.0,
+      "mean_seconds": 0.101,
+      "truncated": 0,
+      "corpus_chrfpp": 100.0,
+      "bleu": 100.00000000000004,
+      "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0"
+    },
+    "general_check/small_data/en->es": {
+      "examples": 1,
+      "mean_sentence_chrfpp": 100.0,
+      "mean_seconds": 0.152,
+      "truncated": 0,
+      "corpus_chrfpp": 100.0,
+      "bleu": 100.00000000000004,
+      "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0"
+    },
+    "general_check/small_data/en->fr": {
+      "examples": 1,
+      "mean_sentence_chrfpp": 100.0,
+      "mean_seconds": 0.236,
+      "truncated": 0,
+      "corpus_chrfpp": 100.0,
+      "bleu": 100.00000000000004,
+      "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0"
+    },
+    "general_check/small_data/en->zh": {
+      "examples": 8,
+      "mean_sentence_chrfpp": 48.876994262966164,
+      "mean_seconds": 0.15862500000000002,
+      "truncated": 0,
+      "corpus_chrfpp": 49.017071216989116,
+      "bleu": 63.86061507184341,
+      "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:zh|smooth:exp|version:2.6.0"
+    },
+    "general_check/small_data/fr->zh": {
+      "examples": 1,
+      "mean_sentence_chrfpp": 100.0,
+      "mean_seconds": 0.112,
+      "truncated": 0,
+      "corpus_chrfpp": 100.0,
+      "bleu": 100.00000000000004,
+      "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:zh|smooth:exp|version:2.6.0"
+    },
+    "general_check/small_data/ja->zh": {
+      "examples": 1,
+      "mean_sentence_chrfpp": 55.83114547906216,
+      "mean_seconds": 0.123,
+      "truncated": 0,
+      "corpus_chrfpp": 55.83114547906216,
+      "bleu": 63.404662770468576,
+      "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:zh|smooth:exp|version:2.6.0"
+    },
+    "general_check/small_data/ko->zh": {
+      "examples": 1,
+      "mean_sentence_chrfpp": 9.91768848911706,
+      "mean_seconds": 0.103,
+      "truncated": 0,
+      "corpus_chrfpp": 9.91768848911706,
+      "bleu": 9.238430210261097,
+      "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:zh|smooth:exp|version:2.6.0"
+    },
+    "general_check/small_data/zh->en": {
+      "examples": 8,
+      "mean_sentence_chrfpp": 67.32698108061585,
+      "mean_seconds": 0.19874999999999998,
+      "truncated": 0,
+      "corpus_chrfpp": 66.82775315469593,
+      "bleu": 51.745014231989295,
+      "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0"
+    },
+    "general_check/small_data/zh->ja": {
+      "examples": 1,
+      "mean_sentence_chrfpp": 26.46379132237539,
+      "mean_seconds": 0.121,
+      "truncated": 0,
+      "corpus_chrfpp": 26.46379132237539,
+      "bleu": 0.0,
+      "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0"
+    },
+    "general_check/small_data/zh->ru": {
+      "examples": 1,
+      "mean_sentence_chrfpp": 100.0,
+      "mean_seconds": 0.302,
+      "truncated": 0,
+      "corpus_chrfpp": 100.0,
+      "bleu": 100.00000000000004,
+      "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0"
+    },
+    "general_check/public_data/all": {
+      "examples": 24,
+      "mean_sentence_chrfpp": 65.77809059014888,
+      "mean_seconds": 0.17766666666666664,
+      "truncated": 0
+    },
+    "general_check/public_data/de->en": {
+      "examples": 1,
+      "mean_sentence_chrfpp": 100.0,
+      "mean_seconds": 0.1,
+      "truncated": 0,
+      "corpus_chrfpp": 100.0,
+      "bleu": 100.00000000000004,
+      "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0"
+    },
+    "general_check/public_data/en->es": {
+      "examples": 1,
+      "mean_sentence_chrfpp": 100.0,
+      "mean_seconds": 0.166,
+      "truncated": 0,
+      "corpus_chrfpp": 100.0,
+      "bleu": 100.00000000000004,
+      "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0"
+    },
+    "general_check/public_data/en->fr": {
+      "examples": 1,
+      "mean_sentence_chrfpp": 100.0,
+      "mean_seconds": 0.234,
+      "truncated": 0,
+      "corpus_chrfpp": 100.0,
+      "bleu": 100.00000000000004,
+      "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0"
+    },
+    "general_check/public_data/en->zh": {
+      "examples": 8,
+      "mean_sentence_chrfpp": 53.01584911373891,
+      "mean_seconds": 0.17099999999999999,
+      "truncated": 0,
+      "corpus_chrfpp": 53.579367155696865,
+      "bleu": 62.95764255425528,
+      "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:zh|smooth:exp|version:2.6.0"
+    },
+    "general_check/public_data/fr->zh": {
+      "examples": 1,
+      "mean_sentence_chrfpp": 100.0,
+      "mean_seconds": 0.097,
+      "truncated": 0,
+      "corpus_chrfpp": 100.0,
+      "bleu": 100.00000000000004,
+      "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:zh|smooth:exp|version:2.6.0"
+    },
+    "general_check/public_data/ja->zh": {
+      "examples": 1,
+      "mean_sentence_chrfpp": 55.83114547906216,
+      "mean_seconds": 0.107,
+      "truncated": 0,
+      "corpus_chrfpp": 55.83114547906216,
+      "bleu": 63.404662770468576,
+      "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:zh|smooth:exp|version:2.6.0"
+    },
+    "general_check/public_data/ko->zh": {
+      "examples": 1,
+      "mean_sentence_chrfpp": 33.34035192503509,
+      "mean_seconds": 0.152,
+      "truncated": 0,
+      "corpus_chrfpp": 33.34035192503509,
+      "bleu": 38.17666460451127,
+      "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:zh|smooth:exp|version:2.6.0"
+    },
+    "general_check/public_data/zh->en": {
+      "examples": 8,
+      "mean_sentence_chrfpp": 67.36401156589865,
+      "mean_seconds": 0.199375,
+      "truncated": 0,
+      "corpus_chrfpp": 66.88836622867821,
+      "bleu": 48.66551404589454,
+      "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0"
+    },
+    "general_check/public_data/zh->ja": {
+      "examples": 1,
+      "mean_sentence_chrfpp": 26.46379132237539,
+      "mean_seconds": 0.118,
+      "truncated": 0,
+      "corpus_chrfpp": 26.46379132237539,
+      "bleu": 0.0,
+      "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0"
+    },
+    "general_check/public_data/zh->ru": {
+      "examples": 1,
+      "mean_sentence_chrfpp": 100.0,
+      "mean_seconds": 0.327,
+      "truncated": 0,
+      "corpus_chrfpp": 100.0,
+      "bleu": 100.00000000000004,
+      "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0"
+    },
+    "news_test/base/all": {
+      "examples": 500,
+      "mean_sentence_chrfpp": 40.30442402462254,
+      "mean_seconds": 0.314308,
+      "truncated": 0
+    },
+    "news_test/base/en->zh": {
+      "examples": 250,
+      "mean_sentence_chrfpp": 29.185389283781156,
+      "mean_seconds": 0.286764,
+      "truncated": 0,
+      "corpus_chrfpp": 25.12945136665417,
+      "bleu": 36.83274845569523,
+      "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:zh|smooth:exp|version:2.6.0"
+    },
+    "news_test/base/zh->en": {
+      "examples": 250,
+      "mean_sentence_chrfpp": 51.42345876546392,
+      "mean_seconds": 0.341852,
+      "truncated": 0,
+      "corpus_chrfpp": 52.555225527932215,
+      "bleu": 23.53914790019775,
+      "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0"
+    },
+    "news_test/small_data/all": {
+      "examples": 500,
+      "mean_sentence_chrfpp": 40.70765028428291,
+      "mean_seconds": 0.33200599999999997,
+      "truncated": 0
+    },
+    "news_test/small_data/en->zh": {
+      "examples": 250,
+      "mean_sentence_chrfpp": 28.980590360565067,
+      "mean_seconds": 0.30185199999999995,
+      "truncated": 0,
+      "corpus_chrfpp": 25.043262286647007,
+      "bleu": 37.834442613951175,
+      "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:zh|smooth:exp|version:2.6.0"
+    },
+    "news_test/small_data/zh->en": {
+      "examples": 250,
+      "mean_sentence_chrfpp": 52.43471020800076,
+      "mean_seconds": 0.36216,
+      "truncated": 0,
+      "corpus_chrfpp": 53.42720219858792,
+      "bleu": 24.99952111484618,
+      "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0"
+    },
+    "news_test/public_data/all": {
+      "examples": 500,
+      "mean_sentence_chrfpp": 41.64695017009308,
+      "mean_seconds": 0.33714599999999995,
+      "truncated": 0
+    },
+    "news_test/public_data/en->zh": {
+      "examples": 250,
+      "mean_sentence_chrfpp": 30.24927937657199,
+      "mean_seconds": 0.30888800000000005,
+      "truncated": 0,
+      "corpus_chrfpp": 25.985158805296045,
+      "bleu": 38.57232881937811,
+      "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:zh|smooth:exp|version:2.6.0"
+    },
+    "news_test/public_data/zh->en": {
+      "examples": 250,
+      "mean_sentence_chrfpp": 53.04462096361416,
+      "mean_seconds": 0.365404,
+      "truncated": 0,
+      "corpus_chrfpp": 53.665510827423205,
+      "bleu": 25.4649421896516,
+      "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0"
+    }
+  },
+  "paired_comparisons": {
+    "news_test/public_data_minus_base": {
+      "mean_delta": 1.3425261454705384,
+      "paired_bootstrap_95ci": [
+        0.8239888098883921,
+        1.888856561063068
+      ],
+      "unit": "bilingual pair",
+      "pairs": 250,
+      "resamples": 2000
+    },
+    "news_test/public_data_minus_small_data": {
+      "mean_delta": 0.9392998858101621,
+      "paired_bootstrap_95ci": [
+        0.37366021483516537,
+        1.542501041836215
+      ],
+      "unit": "bilingual pair",
+      "pairs": 250,
+      "resamples": 2000
+    },
+    "flores_test/public_data_minus_base": {
+      "mean_delta": 0.7980576179872092,
+      "paired_bootstrap_95ci": [
+        0.28787344772487894,
+        1.3275734299033417
+      ],
+      "unit": "bilingual pair",
+      "pairs": 250,
+      "resamples": 2000
+    },
+    "flores_test/public_data_minus_small_data": {
+      "mean_delta": 0.07769514360708704,
+      "paired_bootstrap_95ci": [
+        -0.4850234428836237,
+        0.6133970133905668
+      ],
+      "unit": "bilingual pair",
+      "pairs": 250,
+      "resamples": 2000
+    }
+  },
+  "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+  "notes": "All three conditions share the same Q8 base, prompt, greedy decoding, and frozen test selection. No glossary prompt. Public test references come from News Commentary and FLORES; old domain/general checks remain synthetic. Test sets are excluded from this fine-tuning, but base-model pretraining overlap is unknown. Metrics are not translation accuracy."
+}

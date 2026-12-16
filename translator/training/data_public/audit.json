@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "counts": {
+    "validation": 400,
+    "test": 500,
+    "train": 20000,
+    "flores_test": 500
+  },
+  "no_normalized_input_overlap": true,
+  "no_news_document_overlap": true,
+  "reverse_pairs_kept_together": true
+}

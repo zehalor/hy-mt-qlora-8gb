@@ -1,0 +1,140 @@
+[
+  {
+    "request": {
+      "mode": "general",
+      "source": "en",
+      "target": "zh",
+      "text": "The term safari in popular use refers to overland travel to view the stunning African wildlife, particularly on savanna."
+    },
+    "status": 200,
+    "result": {
+      "type": "done",
+      "text": "在通俗用语中，“safari”指的是前往非洲草原观赏令人惊叹的野生动物之旅。",
+      "segments": 1,
+      "output_tokens": 20,
+      "seconds": 0.26,
+      "model": "Hy-MT2-1.8B / Q8_0",
+      "mode": "general",
+      "glossary_applied": false
+    }
+  },
+  {
+    "request": {
+      "mode": "domain",
+      "source": "en",
+      "target": "zh",
+      "text": "The term safari in popular use refers to overland travel to view the stunning African wildlife, particularly on savanna."
+    },
+    "status": 200,
+    "result": {
+      "type": "done",
+      "text": "在通俗用语中，“safari”指的是前往非洲草原观赏令人惊叹的野生动物之旅。",
+      "segments": 1,
+      "output_tokens": 20,
+      "seconds": 0.36,
+      "model": "机器翻译课程术语 / QLoRA",
+      "mode": "domain",
+      "glossary_applied": false
+    }
+  },
+  {
+    "request": {
+      "mode": "public",
+      "source": "en",
+      "target": "zh",
+      "text": "The term safari in popular use refers to overland travel to view the stunning African wildlife, particularly on savanna."
+    },
+    "status": 200,
+    "result": {
+      "type": "done",
+      "text": "在通俗用法中，“safari”一词指的是前往非洲大草原观赏令人惊叹的野生动物的陆路旅行。",
+      "segments": 1,
+      "output_tokens": 25,
+      "seconds": 0.34,
+      "model": "机器翻译公开语料 / QLoRA",
+      "mode": "public",
+      "glossary_applied": false
+    }
+  },
+  {
+    "request": {
+      "mode": "general",
+      "source": "en",
+      "target": "zh",
+      "text": "The term safari in popular use refers to overland travel to view the stunning African wildlife, particularly on savanna."
+    },
+    "status": 200,
+    "result": {
+      "type": "done",
+      "text": "在通俗用语中，“safari”指的是前往非洲草原观赏令人惊叹的野生动物之旅。",
+      "segments": 1,
+      "output_tokens": 20,
+      "seconds": 0.27,
+      "model": "Hy-MT2-1.8B / Q8_0",
+      "mode": "general",
+      "glossary_applied": false
+    }
+  },
+  {
+    "request": {
+      "mode": "public",
+      "source": "zh",
+      "target": "en",
+      "text": "今天下午有一场会议。"
+    },
+    "status": 200,
+    "result": {
+      "type": "done",
+      "text": "There will be a meeting this afternoon.",
+      "segments": 1,
+      "output_tokens": 9,
+      "seconds": 0.16,
+      "model": "机器翻译公开语料 / QLoRA",
+      "mode": "public",
+      "glossary_applied": false
+    }
+  },
+  {
+    "request": {
+      "mode": "general",
+      "source": "en",
+      "target": "fr",
+      "text": "The meeting starts tomorrow morning."
+    },
+    "status": 200,
+    "result": {
+      "type": "done",
+      "text": "La réunion commence demain matin.",
+      "segments": 1,
+      "output_tokens": 10,
+      "seconds": 0.14,
+      "model": "Hy-MT2-1.8B / Q8_0",
+      "mode": "general",
+      "glossary_applied": false
+    }
+  },
+  {
+    "request": {
+      "mode": "public",
+      "source": "en",
+      "target": "fr",
+      "text": "The term safari in popular use refers to overland travel to view the stunning African wildlife, particularly on savanna."
+    },
+    "status": 400,
+    "result": {
+      "error": "自训练模型用于中英双向，请明确选择中文和英语；其他语言使用通用翻译。"
+    }
+  },
+  {
+    "request": {
+      "mode": "domain",
+      "source": "auto",
+      "target": "zh",
+      "text": "The term safari in popular use refers to overland travel to view the stunning African wildlife, particularly on savanna."
+    },
+    "status": 400,
+    "result": {
+      "error": "自训练模型用于中英双向，请明确选择中文和英语；其他语言使用通用翻译。"
+    }
+  }
+]

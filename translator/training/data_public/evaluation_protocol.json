@@ -1,0 +1,27 @@
+{
+  "created_before_model_generation": true,
+  "primary_metric": "mean sentence chrF++, News and FLORES reported separately",
+  "additional_metrics": "per-direction corpus chrF++ and SacreBLEU",
+  "comparison_modes": [
+    "base",
+    "small_data",
+    "public_data"
+  ],
+  "adapter_selection": "validation loss only, every 250 optimizer steps, includes step 0",
+  "test_examples": {
+    "news": 500,
+    "flores": 500,
+    "old_synthetic_domain": 64,
+    "old_synthetic_general": 24
+  },
+  "bootstrap": {
+    "unit": "bilingual pair",
+    "resamples": 2000,
+    "seed": 20261112
+  },
+  "illustration_ids": [
+    "nc18_1_line_356645_en_zh",
+    "flores200_devtest_809_en_zh"
+  ],
+  "illustration_selection": "Before generation, select first short English-source example (12-24 words, Chinese reference <=65 characters), preferring education/science/research/energy/technology keywords, once per public test set. Selection does not depend on model outputs."
+}

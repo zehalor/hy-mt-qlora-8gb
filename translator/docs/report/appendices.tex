@@ -1,0 +1,110 @@
+\chapter{排错、复核与课程答辩}\label{ch:debug}
+\section{根据症状定位到一层}
+\begin{dataTable}{p{.29\linewidth}X}
+观察到的现象 & 如何区分原因、下一步看什么\\\midrule
+网页打不开 & 确认启动终端仍在。用下面的命令查看 7860 的监听者。网页可打开而状态未就绪时继续检查 7861。\\
+找不到 exe 或 DLL & 检查 \file{runtime/llama/} 中的服务程序和同版本 CUDA 运行库，重新执行 \file{reproduce.py inference} 校验两个压缩包并解到正确层级。\\
+模型加载超时 & 查看 \file{results/engine.log} 里首个错误。核对 Q8 权重摘要及驱动。训练用 HF 权重无法当作单个 GGUF 传给服务。\\
+公开模式选项变灰 & 核对 \file{models/mt-public-lora.gguf} 的路径和文件名。安装后重启 Python，检查 \file{public_available}。\\
+同一文本切换无差异 & 先看响应的模式名和 0/1 配置，再用已知在两模式有区别的 safari 样例。普通输入确实可能译得相同。\\
+\file{ModuleNotFoundError} 或 CUDA 不可用 & 确认当前解释器路径、torch 版本带 cu128，且驱动能看到显卡；标准库网页可以启动并不能证明训练环境完整。\\
+首批次就 OOM & 看训练前整卡占用，关闭闲置推理服务。减小微批量并相应提高累积次数以维持每步样本数，再跑固定 384 长度试验。新配置要使用新目录。\\
+数据长度或文件摘要不对 & 核对原始包摘要、固定 tokenizer revision、划分种子与换行。比较同 ID 的 JSON、方向、token 长度，不要直接改期望指纹。\\
+HTTP 200 却没有完整译文 & 看最后一条 NDJSON 是否为 \file{done}；中途报错、超时或断流都可能只有部分译文。可把输入缩短到故障所在段重试。\\
+评估中断或换权重 & 在同权重、数据和协议下重跑同一输出目录，按已写入的样本键继续。更换权重后要新指定输出目录。\\
+\end{dataTable}
+\begin{cmd}
+Get-NetTCPConnection -State Listen -LocalPort 7860,7861 -ErrorAction SilentlyContinue | Select-Object LocalPort,OwningProcess
+Get-Content results/engine.log -Tail 35
+nvidia-smi
+.\.venv-train\Scripts\python.exe -c "import sys,torch; print(sys.executable,torch.__version__,torch.cuda.is_available())"
+\end{cmd}
+显存监控脚本每 0.1 秒采样整卡。若程序主动报告高于项目阈值，说明这台机器此时缺少余量；若 CUDA 分配器先报 OOM，则可能在下一次采样前已经失败。缩短序列会改变可训练句子的集合。更稳妥的对照是先保留长度与数据，只降微批量。若换了批次分组，即使每步总样本数不变，浮点数、dropout 和损失加权也可能使曲线不再逐点相同。
+\section{答辩现场的五分钟}
+\begin{dataTable}{p{.17\linewidth}X}
+时间 & 展示什么，如何让听众看见证据\\\midrule
+0:00--0:40 & 用一个问题引入：普通 8 GB 笔记本如何在私有本地推理的前提下，改善中英新闻翻译？说明 12 种语言由共享底座提供。\\
+0:40--1:35 & 画出“文档划分、双向句对、提示与标签、冻结底座、训练低秩增量”。举一条真正参与计算的标签，说明参考译文扮演什么角色。\\
+1:35--2:25 & 用显存与损失图解释为何选 QLoRA，区分 3,407,872 个可训练参数和整个模型。交代正式训练 1,250 次更新及 7.49 GiB 整卡峰值。\\
+2:25--3:20 & 展示两份公开测试的结果，各讲一个差值与区间。指出课程适配器在课程样本仍然占优。\\
+3:20--4:30 & 打开已就绪的网页，同一句 safari 分别用通用和公开模式翻译，指出陆路信息。再选通用模式演示英语到法语。\\
+4:30--5:00 & 用专名误译收尾。说明个人实现的数据处理、低显存训练和实测，指出一个有对照的后续验证问题。\\
+\end{dataTable}
+\textbf{如果老师追问教师模型是谁训练的？}可以依次答出三个层次：腾讯已有多语言基础模型；腾讯利用可接触多源参考信息的教师指导分组模型，再用质量奖励改进分组模型并组成教师集合；统一学生学习这些教师的输出分布。自己这一层只加载腾讯公开的 1.8B 底座，用中英参考译文做监督微调。第 \ref{ch:hy} 章给出前向与反向 KL 的方向，并标出公开论文描述的范围。没有公开的教师完整权重、逐条训练数据和训练资源，不能声称能从零重建腾讯教师。
+
+\textbf{为什么不说“准确率提高了 1.34\%”？}新闻指标是 0 到 100 的字符串相似度，41.65 减去 40.30，以未四舍五入的值计算为 1.34 个 chrF++ 分数点。它没有按“译对多少句”定义分子。人工准确性还要审查否定、数字、主体和术语等信息。
+
+\textbf{课程中的哪些知识真正进入了实现？}序列预测对应自回归翻译；注意力利用此前上下文；交叉熵将目标词元概率转换成损失；反向传播和优化器只更新选定的小矩阵；留出的数据检验能否迁移。课程联系可以逐项指出源码和观测量。若把注意力权重解释成人脑认知证据，需要额外实验，本项目没有测量人类认知过程。
+
+\textbf{个人工作的特色在哪里？}在 8 GB 显卡上，以同一底座保留了通用、多语入口和两种可切换的中英能力；从真实平行语料做可审计的划分，将已训练增量部署回本地引擎；用同一协议测量收益和退化。提出低秩适配、发明 Transformer、训练腾讯教师均属于原作者的贡献。
+\section{若再做一个实验，该怎样设计}
+若想回答“是更多数据，还是新闻领域更合适”，从同一新闻训练划分按固定顺序选 300、2,500、10,000 个句对，都展开双向；保持验证、测试、底座、提示、优化算法、秩和长度不变。先约定训练预算按总更新次数还是总样本遍数对齐，两者回答不同问题。多种训练种子分别报告均值和波动，再做相同句对的配对评估。这是可实行的后续设计，表中没有这一实验的测量值。
+若关心专名，另建有出处、人工核对、未参与调参的专名集，标注容许别名；同时记录错译、漏译及保留原名。为每个句子分别禁用和启用术语表，可分开观察权重学习与提示约束的效果。若关心长文，在含跨段代词与重复实体的段落级材料上评估，并保持输入长度一致；现有句子级分数回答不了篇章一致性问题。
+
+\appendix
+\chapter{按代码阅读一次工作流}
+以下清单由编译器直接从交付版本的 Python 源码排入 PDF，完整代码在附件。建议先用小样本在输入、标签和预测写回处查看中间值，然后再读整个训练循环。
+\section{从输入构造监督信号}
+从 \file{training/common.py} 开始。运行时模型和 tokenizer 均从同一个本地版本加载。逐行观察固定基础权重、聊天模板、答案后的 EOS、忽略标签和注意力掩码。
+\inputminted[firstline=20,lastline=53]{python}{../../training/common.py}
+\section{动态批量怎样拼成矩阵}
+比较 \file{batch_on_gpu} 的自然批长与固定压力长度，再看 \file{validation} 如何按有效目标词元数汇总损失。验证的权重决定长答案对平均损失的贡献。
+\inputminted[firstline=16,lastline=61]{python}{../../training/train_public.py}
+\section{一次更新、一次验证与一次检查点}
+读取以下连续片段时，把变量 \file{cursor} 与已处理的数据位置对应，\file{step} 与优化器实际更新次数对应。每个微批损失先缩放，再反传；累积完才做裁剪与优化。验证选中的增量和恢复下一步所需状态分别落盘。
+\inputminted[firstline=135,lastline=187]{python}{../../training/train_public.py}
+\section{部署时如何只施加一份增量}
+这个函数直接决定请求发给哪个引擎、哪些增量打开、生成长度受何约束。对照上一节可看见同一个适配器在训练和推理阶段的两种存储格式。
+\inputminted[firstline=79,lastline=98]{python}{../../translator.py}
+\section{统计时如何保持句对配对}
+下段从逐条译文重算每个句对的增益和区间。若把两个方向散开重采样，则改变了统计单位。
+\inputminted[firstline=44,lastline=59]{python}{../../training/evaluate_public.py}
+
+\chapter{术语、文件指纹与资料入口}
+\section{常用术语对照}
+\begin{dataTable}{p{.28\linewidth}X}
+术语 & 在本项目中的具体含义\\\midrule
+平行语料 / 句对 & 两种语言表述同一内容的一对文本。一个句对可展开成两个有向样本。\\
+Token / tokenizer & 模型处理的离散单元及其编码器。一个字、一个词或一个字符片段可能对应不同数量的 token。\\
+Logit / softmax & 输出层对每个词元给出的未归一分数，以及将这些分数变成条件概率的运算。\\
+Teacher forcing & 训练第一个词后面的预测时，使用真实答案前缀。部署则使用自己已经生成的前缀。\\
+蒸馏 / SFT & 前者利用教师输出作为训练信号；本项目的监督微调使用平行语料给出的参考译文。\\
+LoRA / rank & 用两个较小矩阵的乘积表示参数改动，秩限制了增量的表达能力。\\
+NF4 / BF16 / Q8\_0 & 分别用于训练底座的量化存储、低精度浮点计算和部署底座的量化格式。\\
+梯度累积 / 梯度检查点 & 前者攒若干微批才更新；后者舍弃部分中间激活并在反传时重算，节省显存。\\
+KV cache & 推理中复用先前词元的键和值，避免每生成一个词都重算前缀。训练使用梯度检查点时关闭缓存。\\
+PEFT / GGUF & 前者是参数高效微调软件及适配器接口，后者是推理引擎使用的模型与张量容器格式。\\
+OOM / NVML & 前者表示显存分配失败，后者用于查询显卡整卡占用。\\
+Bootstrap / CI & 在已有样本上有放回抽样所估计的波动，以及由其给出的置信区间。\\
+\end{dataTable}
+\section{核对文件不只看文件名}
+基础训练权重的 SHA-256 见 \file{training/base_model_source.json}，对应单个 \file{model.safetensors}。两种部署增量的当前摘要见 \file{reference/domain_model.json} 和 \file{reference/public_model.json}。原始评估时的摘要记录在 \file{reference/evaluated_models.json}，去除本机路径后 GGUF 文件摘要已改变，权重张量保持一致。逐文件核验附件可在解压目录用下面的 PowerShell 命令；成功时输出不匹配数 0。附件中的版本清单可独立审计，即使将来上游仓库的主分支发生变化，摘要仍然可用。
+\begin{cmd}
+$files = Get-Content reference/file-sha256.json -Raw | ConvertFrom-Json
+$bad = @($files.PSObject.Properties | Where-Object { (Get-FileHash -LiteralPath $_.Name -Algorithm SHA256).Hash -ne $_.Value })
+$bad.Count
+\end{cmd}
+GGUF 的整体哈希包括元数据。用带现有模型卡的公开适配器重转时，模型名、来源和标签字段的有无可能改变文件哈希。可用固定转换源码内的 GGUFReader 逐张量核对。下例中两个参数分别为交付的 GGUF 和单独路径新转出的 GGUF；同名文件不要相互覆盖。
+\begin{minted}{python}
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path("runtime/llama-source/gguf-py").resolve()))
+from gguf import GGUFReader
+
+def signature(path):
+    import hashlib
+    return {t.name: (tuple(t.shape), t.tensor_type,
+                     hashlib.sha256(t.data.tobytes()).hexdigest())
+            for t in GGUFReader(path).tensors}
+left, right = map(signature, sys.argv[1:3])
+print("tensor count:", len(left), "equal:", left == right)
+\end{minted}
+\section{原始论文、实现和授权信息}
+\begin{enumerate}
+\item 腾讯 Hy-MT2 原始技术报告，特别是第 2 节的中期训练、分组教师及统一蒸馏。\href{https://arxiv.org/abs/2605.22064}{Hy-MT2 技术报告}。模型版本与许可另见 \href{https://huggingface.co/tencent/Hy-MT2-1.8B}{1.8B 模型卡} 和 \href{https://huggingface.co/tencent/Hy-MT2-1.8B-GGUF}{官方 GGUF 发布}。
+\item Vaswani 等说明注意力、多头机制与序列建模。Hy-MT2 的具体层形状、分组查询等应读取本项目锁定的 config。\href{https://arxiv.org/abs/1706.03762}{Attention Is All You Need}。
+\item Hu 等提出低秩增量，Dettmers 等给出以量化底座进行参数高效微调的方法。底座格式、优化器和显存监控以本项目配置为准。\href{https://arxiv.org/abs/2106.09685}{LoRA}；\href{https://arxiv.org/abs/2305.14314}{QLoRA}；\href{https://arxiv.org/abs/1711.05101}{AdamW 的解耦权重衰减}。
+\item 评估方法原文解释统计对象和计数规则。\href{https://aclanthology.org/P02-1040/}{BLEU}；\href{https://aclanthology.org/W17-4770/}{chrF++}；\href{https://aclanthology.org/W18-6319/}{SacreBLEU 与报告签名}。
+\item 新闻数据的包装及原文权利说明由 WMT 发布；FLORES-200 发布资料标明 CC BY-SA 4.0。复现时从源站获取原始包并保留相应说明。\href{https://data.statmt.org/news-commentary/README}{News Commentary 说明}；\href{https://github.com/facebookresearch/flores/tree/main/flores200}{FLORES-200}。
+\item 推理引擎使用 MIT 许可的 llama.cpp，基础模型随附 Apache 2.0 许可，分别见运行时目录及 \file{models/LICENSE.txt}。依赖和语料各有其发布条件。\href{https://github.com/ggml-org/llama.cpp/releases/tag/b12110}{已用二进制发布}；\href{https://github.com/ggml-org/llama.cpp/tree/cd959bae99ff4bed22bef2604f45241c09bbb8c8}{转换源码的固定提交}。
+\end{enumerate}
